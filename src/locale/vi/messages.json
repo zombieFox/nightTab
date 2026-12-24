@@ -2224,7 +2224,7 @@
     "description": "Description for bookmark tile to use a custom accent."
   },
   "bookmarkFormAccentColor": {
-    "message": "Tiêu đề dấu trang chính",
+    "message": "Màu nhấn",
     "description": "Label for bookmark tile accent."
   },
   "bookmarkFormColorByThemeLabel": {
