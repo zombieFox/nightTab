@@ -103,7 +103,7 @@ supportSetting.support = (parent) => {
 
   supportSetting.support.linkIssue = new Link({
     text: message.get('menuContentSupportLink1'),
-    href: `https://github.com/samrth012/${APP_NAME}/issues`,
+    href: `https://github.com/zombieFox/${APP_NAME}/issues`,
     openNew: true
   });
 

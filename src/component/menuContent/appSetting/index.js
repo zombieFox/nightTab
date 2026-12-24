@@ -62,15 +62,6 @@ appSetting.app = (parent) => {
     openNew: true
   });
 
-  appSetting.app.credit = node('p', [
-    node(`span:${message.get('menuContentAppCredit')}&nbsp;`),
-    new Link({
-      text: `samrth012/${APP_NAME}`,
-      href: `https://github.com/samrth012/${APP_NAME}`,
-      openNew: true
-    }).link()
-  ]);
-
   appSetting.app.updates = node('div', [
     node(`h2:${message.get('menuContentAppUpdatesHeading')} ${version.number}`),
     node('ul', updates.map((item) => node(`li:${message.get(item)}`)))
@@ -93,7 +84,6 @@ appSetting.app = (parent) => {
   parent.appendChild(
     node('div', [
       splash.splash(),
-      appSetting.app.credit,
       node('hr'),
       appSetting.app.updates,
       node('hr'),

@@ -1951,10 +1951,6 @@
     "message": "Buy me a coffee",
     "description": "Link to buy me a coffee to support the project."
   },
-  "menuContentAppCredit": {
-    "message": "Created by zombieFox. This independent version is maintained by samrth012.",
-    "description": "Credit for the original project."
-  },
   "menuContentAppUpdatesHeading": {
     "message": "What's new in",
     "description": "Heading before the version number."
@@ -1992,7 +1988,7 @@
     "description": "What zombieFox did."
   },
   "menuContentAppContributorMaintainer": {
-    "message": "Safari version, and maintains this version",
+    "message": "Safari version and new features",
     "description": "What samrth012 did."
   },
   "menuContentAppContributorPerformance": {
