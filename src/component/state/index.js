@@ -59,27 +59,35 @@ state.default = {
     edit: false
   },
   bookmark: {
+    contextMenu: true,
     size: 100,
-    url: { show: true },
+    url: { show: true, name: false },
     line: { show: true },
     shadow: { show: true },
     hoverScale: { show: true },
     orientation: 'bottom',
     style: 'block',
+    item: { justify: 'fill' },
+    column: { fixed: false, count: 5 },
     newTab: false,
     edit: false,
     add: false,
     show: true
   },
+  autoBackup: { active: true },
   group: {
     area: { justify: 'left' },
     order: 'header-body',
     name: { size: 100 },
     toolbar: { size: 100 },
+    startClosed: false,
+    oneOpen: false,
+    tab: { show: false, active: 0 },
     edit: false,
     add: false
   },
-  toolbar: { location: 'header', position: 'bottom-right', size: 100, accent: { show: true }, add: { show: true }, edit: { show: true }, newLine: false },
+  toolbar: { location: 'header', position: 'bottom-right', size: 100, hide: false, accent: { show: true }, add: { show: true }, edit: { show: true }, todo: { show: false }, newLine: false },
+  todo: { open: false, item: [] },
   theme: {
     color: { range: { primary: { h: 222, s: 14 } }, contrast: { start: 17, end: 83 }, shades: 14 },
     accent: { hsl: { h: 221, s: 100, l: 50 }, rgb: { r: 0, g: 80, b: 255 }, random: { active: false, style: 'any' }, cycle: { active: false, speed: 300, step: 10 } },
@@ -95,7 +103,7 @@ state.default = {
         start: { hsl: { h: 206, s: 16, l: 40 }, rgb: { r: 86, g: 104, b: 118 } },
         end: { hsl: { h: 219, s: 28, l: 12 }, rgb: { r: 22, g: 28, b: 39 } }
       },
-      image: { url: '', blur: 0, grayscale: 0, scale: 100, accent: 0, opacity: 100, vignette: { opacity: 0, start: 90, end: 70 } },
+      image: { url: '', blur: 0, grayscale: 0, scale: 100, accent: 0, opacity: 100, inactiveOpacity: 100, refresh: 0, vignette: { opacity: 0, start: 90, end: 70 } },
       video: { url: '', blur: 0, grayscale: 0, scale: 100, accent: 0, opacity: 100, vignette: { opacity: 0, start: 90, end: 70 } }
     },
     opacity: { general: 100 },
@@ -105,6 +113,7 @@ state.default = {
     group: { toolbar: { opacity: 100 } },
     toolbar: { opacity: 100 },
     style: 'dark',
+    glass: false,
     radius: 25,
     shadow: 75,
     shade: { opacity: 30, blur: 0 },
@@ -123,7 +132,10 @@ state.minMax = {
     date: { size: { min: 50, max: 500 } },
     search: { size: { min: 50, max: 500 }, width: { size: { min: 10, max: 100 } } }
   },
-  bookmark: { size: { min: 50, max: 500 } },
+  bookmark: {
+    size: { min: 50, max: 500 },
+    column: { count: { min: 1, max: 20 } }
+  },
   group: {
     name: { size: { min: 50, max: 500 } },
     toolbar: { size: { min: 50, max: 500 } }
@@ -202,7 +214,7 @@ state.minMax = {
           rgb: { r: { min: 0, max: 255 }, g: { min: 0, max: 255 }, b: { min: 0, max: 255 } }
         },
       },
-      image: { blur: { min: 0, max: 200 }, grayscale: { min: 0, max: 100 }, scale: { min: 100, max: 400 }, accent: { min: 0, max: 100 }, opacity: { min: 0, max: 100 }, vignette: { opacity: { min: 0, max: 100 }, start: { min: 0, max: 100 }, end: { min: 0, max: 100 } } },
+      image: { inactiveOpacity: { min: 0, max: 100 }, refresh: { min: 0, max: 1440 }, blur: { min: 0, max: 200 }, grayscale: { min: 0, max: 100 }, scale: { min: 100, max: 400 }, accent: { min: 0, max: 100 }, opacity: { min: 0, max: 100 }, vignette: { opacity: { min: 0, max: 100 }, start: { min: 0, max: 100 }, end: { min: 0, max: 100 } } },
       video: { blur: { min: 0, max: 200 }, grayscale: { min: 0, max: 100 }, scale: { min: 100, max: 400 }, accent: { min: 0, max: 100 }, opacity: { min: 0, max: 100 }, vignette: { opacity: { min: 0, max: 100 }, start: { min: 0, max: 100 }, end: { min: 0, max: 100 } } }
     },
     radius: { min: 0, max: 500 },
@@ -236,7 +248,7 @@ state.option = {
     search: { width: { by: ['auto', 'custom'] }, text: { justify: ['left', 'center', 'right'] } }
   },
   bookmark: {
-    item: { justify: ['left', 'center', 'right'] },
+    item: { justify: ['fill', 'left', 'center', 'right'] },
     orientation: ['top', 'bottom'],
     style: ['block', 'list']
   },
@@ -271,6 +283,13 @@ state.set = {
     setup: (dataToRestore) => {
 
       state.current.language = dataToRestore.state.language;
+      state.current.autoBackup = dataToRestore.state.autoBackup;
+
+      // a backup without a list does not empty the current one
+      if (!state.current.todo || dataToRestore.state.todo.item.length > 0) {
+        state.current.todo = dataToRestore.state.todo;
+      }
+
       state.current.layout = dataToRestore.state.layout;
       state.current.header = dataToRestore.state.header;
       state.current.bookmark = dataToRestore.state.bookmark;

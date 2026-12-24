@@ -1,3 +1,6 @@
+import { message } from '../message';
+import { localImage } from '../localImage';
+
 import { state } from '../state';
 import { APP_NAME } from '../../constant';
 import { toolbar } from '../toolbar';
@@ -62,6 +65,13 @@ theme.font.display = {
     } else {
 
       html.style.removeProperty('--theme-font-display-name');
+
+      // the default font has no letters for these languages
+      if (['ru', 'uk', 'vi'].includes(message.language.current())) {
+        WebFont.load({
+          google: { families: ['Oswald:400,600,700'] }
+        });
+      }
 
     }
 
@@ -320,6 +330,25 @@ theme.style = {
   }
 };
 
+// remembers the page colour so initialBackground.js can use it the next time a tab opens
+theme.startup = {
+  save: () => {
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light';
+
+    localStorage.setItem(APP_NAME + 'Background' + scheme, getComputedStyle(document.documentElement).backgroundColor);
+  },
+  bind: () => {
+    window.addEventListener('pagehide', theme.startup.save);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { theme.startup.save(); }
+    });
+  },
+  clear: () => {
+    document.documentElement.style.removeProperty('background-color');
+  }
+};
+
 theme.background = {
   element: {
     background: node('div|class:background'),
@@ -383,21 +412,90 @@ theme.background.area = {
 };
 
 theme.background.image = {
+  timer: false,
+  current: '',
+  delay: () => {
+
+    clearInterval(theme.background.image.timer);
+
+    const minutes = state.get.current().theme.background.image.refresh;
+
+    if (minutes > 0) {
+
+      theme.background.image.timer = setInterval(theme.background.image.render, minutes * 1000 * 60);
+
+    }
+
+  },
+  load: () => {
+
+    theme.background.image.delay();
+
+    theme.background.image.render();
+
+  },
+  show: async (current) => {
+
+    const html = document.querySelector('html');
+
+    if (!localImage.is(current)) {
+      html.style.setProperty('--theme-background-image', 'url("' + current + '")');
+      return;
+    }
+
+    const address = await localImage.url(current).catch(() => false);
+
+    // another image can have been chosen by now
+    if (theme.background.image.current !== current) { return; }
+
+    if (address) {
+      html.style.setProperty('--theme-background-image', 'url("' + address + '")');
+    } else {
+      html.style.removeProperty('--theme-background-image');
+    }
+
+  },
   render: () => {
 
     const html = document.querySelector('html');
 
     if (isValidString(state.get.current().theme.background.image.url)) {
 
-      const allUrls = trimString(state.get.current().theme.background.image.url).split(/\s+/).filter((item) => { return item != ''; });
+      let allUrls = trimString(state.get.current().theme.background.image.url).split(/\s+/).filter((item) => { return item != ''; });
 
-      html.style.setProperty('--theme-background-image', 'url("' + allUrls[Math.floor(Math.random() * allUrls.length)] + '")');
+      // do not show the same image twice in a row
+      if (allUrls.length > 1) {
+        allUrls = allUrls.filter((item) => { return item != theme.background.image.current; });
+      }
+
+      theme.background.image.current = allUrls[Math.floor(Math.random() * allUrls.length)];
+
+      theme.background.image.show(theme.background.image.current);
 
     } else {
+
+      theme.background.image.current = '';
 
       html.style.removeProperty('--theme-background-image');
 
     }
+
+  }
+};
+
+// fade the image while another window is in use
+theme.background.image.inactive = {
+  bind: () => {
+
+    window.addEventListener('blur', () => {
+
+      const image = state.get.current().theme.background.image;
+
+      document.documentElement.style.setProperty('--theme-background-image-opacity', Math.round(image.opacity * (image.inactiveOpacity / 100)));
+
+    });
+
+    window.addEventListener('focus', () => { applyCSSVar('theme.background.image.opacity'); });
 
   }
 };
@@ -448,7 +546,8 @@ theme.init = () => {
   theme.font.display.load();
   theme.font.ui.load();
   theme.background.area.render();
-  theme.background.image.render();
+  theme.background.image.load();
+  theme.background.image.inactive.bind();
   theme.background.video.render();
   applyCSSVar([
     'theme.accent.rgb.r',
@@ -537,9 +636,12 @@ theme.init = () => {
     'theme.bookmark.color.by'
   ]);
   applyCSSState([
+    'theme.glass',
     'theme.layout.divider.size',
     'theme.accent.cycle.active'
   ]);
+  theme.startup.clear();
+  theme.startup.bind();
 };
 
 export { theme };

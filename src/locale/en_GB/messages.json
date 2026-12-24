@@ -151,6 +151,10 @@
     "message": "Style",
     "description": "Label for the settings menu navigation."
   },
+  "menuNavBookmarkSubNavColumn": {
+    "message": "Columns",
+    "description": "Label for the settings menu navigation."
+  },
   "menuNavBookmarkSubNavOrientation": {
     "message": "Orientation",
     "description": "Label for the settings menu navigation."
@@ -254,6 +258,14 @@
   "menuContentThemeStyleLightLabel": {
     "message": "Light mode",
     "description": "Radio for light mode."
+  },
+  "menuContentThemeStyleGlassLabel": {
+    "message": "Glass",
+    "description": "Checkbox for the glass effect."
+  },
+  "menuContentThemeStyleGlassDescription": {
+    "message": "Blur what is behind Bookmarks, Search and the Toolbar. Works best with a background image and low opacity.",
+    "description": "Description for the glass effect."
   },
   "menuContentThemeStyleAutomaticLabel": {
     "message": "Automatic",
@@ -682,6 +694,22 @@
   "menuContentThemeBackgroundImageOpacity": {
     "message": "Opacity",
     "description": "Range background image opacity."
+  },
+  "menuContentThemeBackgroundImageRefresh": {
+    "message": "Change",
+    "description": "Range background image refresh."
+  },
+  "menuContentThemeBackgroundImageRefreshHelperPara1": {
+    "message": "Shows a different image from the list above after this many minutes. 0 turns this off.",
+    "description": "Helper text for background image refresh."
+  },
+  "menuContentThemeBackgroundImageInactiveOpacity": {
+    "message": "Inactive",
+    "description": "Range background image inactiveOpacity."
+  },
+  "menuContentThemeBackgroundImageInactiveOpacityHelperPara1": {
+    "message": "Image opacity while you are using another window. 100 keeps it the same.",
+    "description": "Helper text for background image inactiveOpacity."
   },
   "menuContentThemeBackgroundImageVignetteOpacity": {
     "message": "Vignette",
@@ -1464,7 +1492,7 @@
     "description": "Helper text for custom search URL."
   },
   "menuContentHeaderSearchEngineCustomUrlHelperPara2": {
-    "message": "{appName} will add the search term entered into the Search box at the end of the above URL.",
+    "message": "{appName} will add the search term to the end of the above URL. To put it somewhere else, use %s in its place.",
     "description": "Helper text for custom search URL."
   },
   "menuContentHeaderSearchEngineCustomQueryNameLabel": {
@@ -1480,7 +1508,7 @@
     "description": "Helper text for custom search name."
   },
   "menuContentHeaderSearchEngineCustomQueryNameHelperPara2": {
-    "message": "This defines the name passed to the search engine when submitting. If not sure leave blank.",
+    "message": "Only needed if the URL does not already end with the search parameter, e.g. \"?q=\". If not sure leave blank.",
     "description": "Helper text for custom search name."
   },
   "menuContentHeaderSearchEngineTextJustifyLabel": {
@@ -1510,6 +1538,10 @@
   "menuContentBookmarkGeneralUrlShow": {
     "message": "Show URL on Bookmark hover",
     "description": "Checkbox for show bookmark url on hover."
+  },
+  "menuContentBookmarkGeneralUrlName": {
+    "message": "Show the name instead of the URL on Bookmark hover",
+    "description": "Checkbox to show the bookmark name on hover."
   },
   "menuContentBookmarkGeneralLineShow": {
     "message": "Show Bookmark line",
@@ -1550,6 +1582,42 @@
   "menuContentBookmarkStyleListDescription": {
     "message": "Short and wide Bookmark tiles.",
     "description": "Description for bookmark list style."
+  },
+  "menuContentBookmarkColumnFixedLabel": {
+    "message": "Fixed number of columns",
+    "description": "Label for fixed bookmark columns."
+  },
+  "menuContentBookmarkColumnFixedDescription": {
+    "message": "Bookmarks stay in the same columns when the window is resized.",
+    "description": "Description for fixed bookmark columns."
+  },
+  "menuContentBookmarkColumnCount": {
+    "message": "Columns",
+    "description": "Label for the number of bookmark columns."
+  },
+  "menuContentBookmarkColumnJustifyLabel": {
+    "message": "Bookmark alignment",
+    "description": "Label for bookmark alignment."
+  },
+  "menuContentBookmarkColumnJustifyFill": {
+    "message": "Fill",
+    "description": "Radio to stretch bookmarks across the bookmark area."
+  },
+  "menuContentBookmarkColumnJustifyLeft": {
+    "message": "Left",
+    "description": "Radio to align bookmarks left."
+  },
+  "menuContentBookmarkColumnJustifyCenter": {
+    "message": "Centre",
+    "description": "Radio to align bookmarks centre."
+  },
+  "menuContentBookmarkColumnJustifyRight": {
+    "message": "Right",
+    "description": "Radio to align bookmarks right."
+  },
+  "menuContentBookmarkColumnJustifyHelperPara1": {
+    "message": "Fill stretches Bookmarks across the Bookmark Area. Left, Centre and Right keep Bookmarks at their set size, and only shrink them when there is no more space.",
+    "description": "Helper text for bookmark alignment."
   },
   "menuContentBookmarkOrientationTop": {
     "message": "Top",
@@ -1727,6 +1795,14 @@
     "message": "Only available when the Toolbar is positioned in a corner.",
     "description": "Helper text for bookmark group toolbar corner location."
   },
+  "menuContentToolbarControlsHideLabel": {
+    "message": "Only show the Toolbar on hover",
+    "description": "Checkbox to hide the toolbar until hover."
+  },
+  "menuContentToolbarControlsHideDescription": {
+    "message": "Move the pointer over the place where the Toolbar sits to see it again.",
+    "description": "Description for hiding the toolbar until hover."
+  },
   "menuContentToolbarControlsAccent": {
     "message": "Show Accent control",
     "description": "Checkbox to show bookmark group toolbar accent control."
@@ -1874,6 +1950,86 @@
   "menuContentCoffeeButton": {
     "message": "Buy me a coffee",
     "description": "Link to buy me a coffee to support the project."
+  },
+  "menuContentAppUpdatesHeading": {
+    "message": "What's new in",
+    "description": "Heading before the version number."
+  },
+  "menuContentAppUpdate1": {
+    "message": "Show Groups as tabs, with one or more Groups on each tab.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate2": {
+    "message": "Import bookmarks from Safari, Chrome and other browsers.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate3": {
+    "message": "Add background images from this computer, without an address.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate4": {
+    "message": "A To-do list in the Toolbar, for tasks and links to read later.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate5": {
+    "message": "More than 400 new icons for Bookmarks.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate6": {
+    "message": "A clear warning when the browser has no room left to save.",
+    "description": "Change in this version."
+  },
+  "menuContentAppContributorsHeading": {
+    "message": "Credits",
+    "description": "Heading for the people who worked on nightTab."
+  },
+  "menuContentAppContributorCreator": {
+    "message": "Created nightTab and wrote most of the code",
+    "description": "What zombieFox did."
+  },
+  "menuContentAppContributorMaintainer": {
+    "message": "Safari version and new features",
+    "description": "What samrth012 did."
+  },
+  "menuContentAppContributorPerformance": {
+    "message": "Performance improvements and saving fixes",
+    "description": "What sa1ntsinner did."
+  },
+  "menuContentAppContributorLanguage": {
+    "message": "Language selector, Russian translation and fonts",
+    "description": "What Nikitamce did."
+  },
+  "menuContentAppContributorSlovenian": {
+    "message": "Slovenian translation",
+    "description": "What z3n4j did."
+  },
+  "menuContentAppContributorVietnamese": {
+    "message": "Vietnamese translation",
+    "description": "What bonelike04 did."
+  },
+  "menuContentAppContributorSpanish": {
+    "message": "Spanish translation",
+    "description": "What palacios22c did."
+  },
+  "menuContentAppContributorChinese": {
+    "message": "Simplified Chinese translation",
+    "description": "What ystyle did."
+  },
+  "menuContentAppContributorBackground": {
+    "message": "Changing background images and a hover fix",
+    "description": "What daiyam did."
+  },
+  "menuContentAppContributorFade": {
+    "message": "Background fade for inactive windows",
+    "description": "What THEAbhishekjoshi did."
+  },
+  "menuContentAppContributorBookmark": {
+    "message": "Theme settings on new Bookmarks",
+    "description": "What nicode3141 did."
+  },
+  "menuContentAppContributorLunar": {
+    "message": "Lunar theme",
+    "description": "What Pukimaa did."
   },
   "menuContentAppPara1": {
     "message": "Share your setup with the community.",
@@ -2715,6 +2871,10 @@
     "message": "Success! Restoring {appName} Bookmarks and Settings.",
     "description": "Paragraph for when backup data is valid."
   },
+  "dataFeedbackFailRestore": {
+    "message": "This backup could not be read. Nothing has been changed.",
+    "description": "Feedback when a backup can not be restored."
+  },
   "dataFeedbackFailNotJson": {
     "message": "Not a JSON file. Make sure the selected file came from {appName}.",
     "description": "Paragraph for when backup data is not valid JSON."
@@ -2766,5 +2926,285 @@
   "controlColorMixerSliderB": {
     "message": "Blue",
     "description": "Label for colour control blue."
+  },
+  "menuNavDataSubNavAutomatic": {
+    "message": "Automatic",
+    "description": "Label for the settings menu navigation."
+  },
+  "dataClearAllContentParaBackup": {
+    "message": "This also deletes the automatic backups.",
+    "description": "Paragraph for clear all data modal."
+  },
+  "autoBackupActiveLabel": {
+    "message": "Back up automatically",
+    "description": "Checkbox for automatic backup."
+  },
+  "autoBackupActiveDescription": {
+    "message": "Keeps a copy for each of the last 7 days you changed something.",
+    "description": "Description for automatic backup."
+  },
+  "autoBackupHelperPara1": {
+    "message": "A copy is also kept before you restore a backup or clear your Settings. If your setup ever goes missing, {appName} offers to bring back the latest copy.",
+    "description": "Helper text for automatic backup."
+  },
+  "autoBackupHelperPara2": {
+    "message": "Copies stay on this computer and are deleted if you remove {appName}. Export a backup file to move to another computer or to be extra safe.",
+    "description": "Helper text for automatic backup."
+  },
+  "autoBackupEmpty": {
+    "message": "No copies yet. The first one is made shortly after {appName} opens.",
+    "description": "Shown when there are no automatic backups."
+  },
+  "autoBackupRestore": {
+    "message": "Restore",
+    "description": "Button to restore an automatic backup."
+  },
+  "autoBackupRestoreFail": {
+    "message": "Could not be read",
+    "description": "Shown when an automatic backup can not be restored."
+  },
+  "autoBackupSafety": {
+    "message": "before a restore or reset",
+    "description": "Shown next to copies made before a restore."
+  },
+  "autoBackupBookmark": {
+    "message": "Bookmark",
+    "description": "One bookmark, after the number 1."
+  },
+  "autoBackupBookmarks": {
+    "message": "Bookmarks",
+    "description": "Several bookmarks, after a number."
+  },
+  "autoBackupOfferHeading": {
+    "message": "Your setup is missing",
+    "description": "Heading for the offer to restore."
+  },
+  "autoBackupOfferPara1": {
+    "message": "The browser no longer has your Bookmarks and Settings, but there is a copy:",
+    "description": "Paragraph for the offer to restore."
+  },
+  "autoBackupOfferPara2": {
+    "message": "Do you want to restore it?",
+    "description": "Paragraph for the offer to restore."
+  },
+  "autoBackupOfferSuccessText": {
+    "message": "Restore",
+    "description": "Button for the offer to restore."
+  },
+  "autoBackupOfferCancelText": {
+    "message": "Start fresh",
+    "description": "Button to not restore."
+  },
+  "contextMenuBookmarkOpen": {
+    "message": "Open in a new tab",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkCopy": {
+    "message": "Copy address",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkEdit": {
+    "message": "Edit Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkRemove": {
+    "message": "Remove Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupAdd": {
+    "message": "Add a Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupCollapse": {
+    "message": "Close Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupExpand": {
+    "message": "Open Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupEdit": {
+    "message": "Edit Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupRemove": {
+    "message": "Remove Group",
+    "description": "Right click menu."
+  },
+  "menuContentGroupCollapseStartClosedLabel": {
+    "message": "Start with Groups closed",
+    "description": "Checkbox for closed groups."
+  },
+  "menuContentGroupCollapseStartClosedDescription": {
+    "message": "Every new tab opens with the Groups closed.",
+    "description": "Description for closed groups."
+  },
+  "menuContentGroupCollapseOneOpenLabel": {
+    "message": "Only keep one Group open",
+    "description": "Checkbox for one open group."
+  },
+  "menuContentGroupCollapseOneOpenDescription": {
+    "message": "Opening a Group closes the others.",
+    "description": "Description for one open group."
+  },
+  "menuContentGroupCollapseHelperPara1": {
+    "message": "These only affect Groups which show the Collapse button.",
+    "description": "Helper text for closed groups."
+  },
+  "menuContentBookmarkGeneralContextMenuLabel": {
+    "message": "Right click menu",
+    "description": "Checkbox for the right click menu."
+  },
+  "menuContentBookmarkGeneralContextMenuDescription": {
+    "message": "Right click a Bookmark or Group name to edit or remove it. Hold Shift for the menu of the browser.",
+    "description": "Description for the right click menu."
+  },
+  "menuContentHeaderDateFormatIso": {
+    "message": "Year-Month-Date",
+    "description": "Radio for ISO date format."
+  },
+  "menuContentHeaderDateFormatIsoDescription": {
+    "message": "ISO format, such as 2026-12-24.",
+    "description": "Description for ISO date format."
+  },
+  "menuNavGroupSubNavTabs": {
+    "message": "Tabs",
+    "description": "Label for the settings menu navigation."
+  },
+  "menuNavDataSubNavImport": {
+    "message": "Import",
+    "description": "Label for the settings menu navigation."
+  },
+  "groupTabUnnamed": {
+    "message": "Group",
+    "description": "Tab for a group without a name, followed by a number."
+  },
+  "groupFormPageLabel": {
+    "message": "Tab name",
+    "description": "Text input for the tab of a group."
+  },
+  "groupFormPagePlaceholder": {
+    "message": "Same as the Group name",
+    "description": "Placeholder for the tab of a group."
+  },
+  "groupFormPageHelperPara1": {
+    "message": "Used when Groups are shown as tabs. Groups with the same tab name share a tab.",
+    "description": "Helper text for the tab of a group."
+  },
+  "menuContentGroupTabsShowLabel": {
+    "message": "Show Groups as tabs",
+    "description": "Checkbox for group tabs."
+  },
+  "menuContentGroupTabsShowDescription": {
+    "message": "See one tab at a time instead of a long page.",
+    "description": "Description for group tabs."
+  },
+  "menuContentGroupTabsHelperPara1": {
+    "message": "Each Group gets its own tab. To put several Groups on one tab, edit them and give them the same tab name. Searching looks through every tab.",
+    "description": "Helper text for group tabs."
+  },
+  "menuContentThemeBackgroundImageLocalLabel": {
+    "message": "Add images from this computer",
+    "description": "Button to add images."
+  },
+  "menuContentThemeBackgroundImageLocalRemove": {
+    "message": "Remove image",
+    "description": "Button to remove an image."
+  },
+  "menuContentThemeBackgroundImageLocalFail": {
+    "message": "This browser can not show:",
+    "description": "Shown before the names of files that could not be added."
+  },
+  "menuContentThemeBackgroundImageLocalHelperPara1": {
+    "message": "Images are kept in this browser and included when you export a backup file. With several images, one is picked at random.",
+    "description": "Helper text for images from this computer."
+  },
+  "dataFullHeading": {
+    "message": "Not saved",
+    "description": "Heading when the storage is full."
+  },
+  "dataFullPara1": {
+    "message": "There is no room left for your Bookmarks and Settings. This is usually caused by a large image pasted as text. Remove it, then use Add images from this computer in the Theme Background settings.",
+    "description": "Paragraph when the storage is full."
+  },
+  "dataFullSuccessText": {
+    "message": "Export a backup",
+    "description": "Button when the storage is full."
+  },
+  "dataFullCancelText": {
+    "message": "Close",
+    "description": "Button when the storage is full."
+  },
+  "menuContentDataImportFile": {
+    "message": "Import bookmarks from a browser",
+    "description": "Button to import bookmarks."
+  },
+  "menuContentDataImportHelperPara1": {
+    "message": "First export your bookmarks from the browser as an HTML file.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "menuContentDataImportHelperPara2": {
+    "message": "Safari: File menu, Export, Bookmarks. Chrome, Edge and Brave: open the bookmark manager, then Export bookmarks in its menu.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "menuContentDataImportHelperPara3": {
+    "message": "You can choose which folders to add. Each becomes a Group, and your current Bookmarks stay.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "bookmarkImportHeading": {
+    "message": "Import bookmarks",
+    "description": "Heading for importing bookmarks."
+  },
+  "bookmarkImportPara1": {
+    "message": "Choose the folders to add as Groups.",
+    "description": "Paragraph for importing bookmarks."
+  },
+  "bookmarkImportParaMany": {
+    "message": "Choose the folders to add as Groups. Adding hundreds of Bookmarks can make new tabs open slower.",
+    "description": "Paragraph for importing many bookmarks."
+  },
+  "bookmarkImportSuccessText": {
+    "message": "Import",
+    "description": "Button for importing bookmarks."
+  },
+  "bookmarkImportCancelText": {
+    "message": "Cancel",
+    "description": "Button for importing bookmarks."
+  },
+  "bookmarkImportUnnamed": {
+    "message": "Bookmarks",
+    "description": "Name for bookmarks outside of a folder."
+  },
+  "bookmarkImportFail": {
+    "message": "No bookmarks found. Make sure this is a bookmark file exported by a browser.",
+    "description": "Shown when a file has no bookmarks."
+  },
+  "todoHeading": {
+    "message": "To-do list",
+    "description": "Heading for the to-do list."
+  },
+  "todoAdd": {
+    "message": "Add a task or link",
+    "description": "Placeholder for the to-do list."
+  },
+  "todoRemove": {
+    "message": "Remove",
+    "description": "Button to remove a task."
+  },
+  "todoClear": {
+    "message": "Clear finished",
+    "description": "Button to remove finished tasks."
+  },
+  "todoEmpty": {
+    "message": "Nothing to do.",
+    "description": "Shown when the to-do list is empty."
+  },
+  "menuContentToolbarControlsTodoLabel": {
+    "message": "To-do list",
+    "description": "Checkbox for the to-do list."
+  },
+  "menuContentToolbarControlsTodoDescription": {
+    "message": "Tasks and links to read later. The list stays open until you close it.",
+    "description": "Description for the to-do list."
   }
 }

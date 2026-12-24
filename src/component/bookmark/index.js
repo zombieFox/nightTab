@@ -7,6 +7,7 @@ import { group } from '../group';
 import { header } from '../header';
 import { bookmarkPreset } from '../bookmarkPreset';
 import { groupAndBookmark } from '../groupAndBookmark';
+import { groupTab } from '../groupTab';
 
 import { BookmarkTile } from '../bookmarkTile';
 import { GroupEmpty } from '../groupEmpty';
@@ -344,9 +345,16 @@ bookmark.add = {
 
     const newBookmarkData = new StagedBookmark();
 
+    newBookmarkData.link.color.opacity = state.get.current().theme.bookmark.item.opacity;
+    newBookmarkData.link.border = state.get.current().theme.bookmark.item.border;
+
     newBookmarkData.type.new = true;
 
     newBookmarkData.position.destination.item = (bookmark.all.length > 0) ? bookmark.all[0].items.length : 0;
+
+    if (groupIndex === false && groupTab.active()) {
+      groupIndex = groupTab.group();
+    }
 
     if (groupIndex || groupIndex === 0) {
       newBookmarkData.position.destination.group = groupIndex;
@@ -405,6 +413,8 @@ bookmark.add = {
         newBookmarkData.link.timestamp = new Date().getTime();
 
         bookmark.item.mod.add(newBookmarkData);
+
+        groupTab.select(bookmark.all[newBookmarkData.position.destination.group]);
 
         bookmark.item.mod.propagate(newBookmarkData);
 
@@ -549,6 +559,25 @@ bookmark.reset = () => {
 
 };
 
+bookmark.column = {
+  render: () => {
+
+    const html = document.querySelector('html');
+
+    applyCSSVar('bookmark.column.count');
+
+    applyCSSState('bookmark.column.fixed');
+
+    // a wide tile can not span 2 columns when there is only 1
+    if (state.get.current().bookmark.column.count === 1) {
+      html.classList.add('is-bookmark-column-single');
+    } else {
+      html.classList.remove('is-bookmark-column-single');
+    }
+
+  }
+};
+
 bookmark.init = () => {
   applyCSSVar([
     'bookmark.size'
@@ -565,6 +594,7 @@ bookmark.init = () => {
     'bookmark.line.show',
     'bookmark.url.show'
   ]);
+  bookmark.column.render();
   bookmark.area.render();
   bookmark.add.mod.close();
   bookmark.edit.render();

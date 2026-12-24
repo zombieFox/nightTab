@@ -1,6 +1,9 @@
 import { message } from '../../message';
 
+import { state } from '../../state';
 import { data } from '../../data';
+import { autoBackup } from '../../autoBackup';
+import { bookmarkImport } from '../../bookmarkImport';
 import { menu } from '../../menu';
 
 import * as form from '../../form';
@@ -10,16 +13,20 @@ import { Alert } from '../../alert';
 import { DropFile } from '../../dropFile';
 import { Link } from '../../link';
 
+import { Control_checkbox } from '../../control/checkbox';
 import { Control_helperText } from '../../control/helperText';
 import { Control_inputButton } from '../../control/inputButton';
 
 import { node } from '../../../utility/node';
+import { complexNode } from '../../../utility/complexNode';
 
 const dataSetting = {};
 
 dataSetting.control = {
   restore: {},
   backup: {},
+  automatic: {},
+  import: {},
   clear: {}
 };
 
@@ -129,6 +136,111 @@ dataSetting.backup = (parent) => {
         ]
       }),
       dataSetting.control.backup.exportHelper.wrap()
+    ])
+  );
+
+};
+
+dataSetting.automatic = (parent) => {
+
+  const list = node('div|class:auto-backup-list');
+
+  const empty = () => { list.appendChild(complexNode({ tag: 'p', text: message.get('autoBackupEmpty'), attr: [{ key: 'class', value: 'muted small' }] })); };
+
+  autoBackup.list().then((index) => {
+
+    index.forEach((item) => {
+
+      const restore = new Button({
+        text: message.get('autoBackupRestore'),
+        style: ['line'],
+        size: 'small',
+        func: () => {
+          autoBackup.read(item.id).then((setup) => { data.import.render(setup); }).catch((error) => {
+            console.error('restore failed', error);
+            restore.text(message.get('autoBackupRestoreFail'));
+            restore.disable();
+          });
+        }
+      });
+
+      list.appendChild(node('div|class:auto-backup-item', [
+        node('div', [
+          complexNode({ tag: 'p', text: autoBackup.date(item.time) }),
+          complexNode({ tag: 'p', text: autoBackup.count(item) + (item.type === 'safety' ? ', ' + message.get('autoBackupSafety') : ''), attr: [{ key: 'class', value: 'muted small' }] })
+        ]),
+        restore.button
+      ]));
+
+    });
+
+    if (index.length === 0) { empty(); }
+
+  }).catch(empty);
+
+  dataSetting.control.automatic.active = new Control_checkbox({
+    object: state.get.current(),
+    id: 'autoBackup-active',
+    path: 'autoBackup.active',
+    labelText: message.get('autoBackupActiveLabel'),
+    description: message.get('autoBackupActiveDescription'),
+    action: () => { data.save(); }
+  });
+
+  dataSetting.control.automatic.helper = new Control_helperText({
+    text: [message.get('autoBackupHelperPara1'), message.get('autoBackupHelperPara2')]
+  });
+
+  parent.appendChild(
+    node('div', [
+      dataSetting.control.automatic.active.wrap(),
+      node('hr'),
+      form.wrap({ children: [list] }),
+      dataSetting.control.automatic.helper.wrap()
+    ])
+  );
+
+};
+
+dataSetting.import = (parent) => {
+
+  const feedback = form.feedback();
+
+  dataSetting.control.import.file = new Control_inputButton({
+    id: 'import-bookmark',
+    type: 'file',
+    buttonHideInput: true,
+    labelText: message.get('menuContentDataImportFile'),
+    inputButtonStyle: ['line'],
+    action: () => {
+
+      const input = dataSetting.control.import.file.input;
+
+      if (input.files.length > 0) {
+        bookmarkImport.file(input.files[0], feedback).catch((error) => { console.error('import failed', error); });
+      }
+
+      // so the same file can be picked again
+      input.value = '';
+
+    }
+  });
+
+  dataSetting.control.import.file.input.accept = '.html,.htm,text/html';
+
+  dataSetting.control.import.helper = new Control_helperText({
+    text: [
+      message.get('menuContentDataImportHelperPara1'),
+      message.get('menuContentDataImportHelperPara2'),
+      message.get('menuContentDataImportHelperPara3')
+    ]
+  });
+
+  parent.appendChild(
+    node('div', [
+      form.wrap({ children: [dataSetting.control.import.file.button] }),
+      feedback,
+      dataSetting.control.import.helper.wrap()
     ])
   );
 

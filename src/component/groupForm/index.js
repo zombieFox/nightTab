@@ -9,6 +9,7 @@ import { Button } from '../button';
 import { Control_checkbox } from '../control/checkbox';
 import { Control_text } from '../control/text';
 import { Control_select } from '../control/select';
+import { Control_helperText } from '../control/helperText';
 
 import { node } from '../../utility/node';
 import { ordinalNumber } from '../../utility/ordinalNumber';
@@ -87,6 +88,17 @@ export const GroupForm = function({
         }
       })
     },
+    page: new Control_text({
+      object: groupData.group,
+      path: 'page',
+      id: 'group-page',
+      value: groupData.group.page,
+      placeholder: message.get('groupFormPagePlaceholder'),
+      labelText: message.get('groupFormPageLabel')
+    }),
+    pageHelper: new Control_helperText({
+      text: [message.get('groupFormPageHelperPara1')]
+    }),
     collapse: {
       show: new Control_checkbox({
         object: groupData.group,
@@ -217,7 +229,9 @@ export const GroupForm = function({
             children: [
               form.indent({
                 children: [
-                  this.control.destination.wrap()
+                  this.control.destination.wrap(),
+                  this.control.group.page.wrap(),
+                  this.control.group.pageHelper.wrap()
                 ]
               })
             ]

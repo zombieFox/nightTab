@@ -2,13 +2,13 @@ import { state } from '../state';
 
 import { node } from '../../utility/node';
 import { ordinalWord } from '../../utility/ordinalWord';
+import { ordinalNumber } from '../../utility/ordinalNumber';
 import { wordNumber } from '../../utility/wordNumber';
 import { trimString } from '../../utility/trimString';
 import { isValidString } from '../../utility/isValidString';
 import { complexNode } from '../../utility/complexNode';
 import { clearChildNode } from '../../utility/clearChildNode';
-
-import moment from 'moment';
+import { ticker } from '../../utility/ticker';
 
 import './index.css';
 
@@ -16,13 +16,34 @@ export const Date = function () {
 
   this.now;
 
+  // Cached Intl.DateTimeFormat instances — created once, reused per tick.
+  // Locale: undefined => runtime default (matches moment's default behaviour
+  // which used English; users can change OS locale to localise weekdays/months).
+  const selected = state.get.current().language;
+
+  const locale = (selected && selected !== 'system') ? selected.replace('_', '-') : undefined;
+
+  // cutting a name to 3 letters does not work in every language
+  const short = (locale && !locale.startsWith('en')) ? 'short' : false;
+
+  this.fmt = {
+    weekdayLong: new Intl.DateTimeFormat(locale, { weekday: 'long' }),
+    monthLong: new Intl.DateTimeFormat(locale, { month: 'long' }),
+    weekdayShort: short && new Intl.DateTimeFormat(locale, { weekday: short }),
+    monthShort: short && new Intl.DateTimeFormat(locale, { month: short })
+  };
+
+  // Cached signature of the visible date-config slice. Set by update();
+  // assemble() only runs when this changes.
+  this.lastConfigKey = null;
+
   this.bind = {};
 
   this.bind.tick = () => {
 
-    window.setInterval(() => {
-      this.update();
-    }, 1000);
+    // Shared ticker — see src/utility/ticker.js. One timer for clock + date,
+    // aligned to wall-clock seconds, paused while the tab is hidden.
+    ticker.subscribe(() => this.update());
 
   };
 
@@ -31,7 +52,8 @@ export const Date = function () {
     day: node('span|class:date-item date-day'),
     dateOfMonth: node('span|class:date-item date-date'),
     month: node('span|class:date-item date-month'),
-    year: node('span|class:date-item date-year')
+    year: node('span|class:date-item date-year'),
+    iso: node('span|class:date-item date-iso')
   };
 
   this.string = {};
@@ -44,17 +66,17 @@ export const Date = function () {
 
       case 'word':
 
-        value = this.now.format('dddd');
+        value = this.fmt.weekdayLong.format(this.now);
 
         if (state.get.current().header.date.day.length == 'short') {
-          value = value.substring(0, 3);
+          value = this.fmt.weekdayShort ? this.fmt.weekdayShort.format(this.now) : value.substring(0, 3);
         }
 
         break;
 
       case 'number':
 
-        value = this.now.day();
+        value = this.now.getDay();
 
         if (state.get.current().header.date.day.weekStart == 'monday') {
           if (value == 0) {
@@ -81,9 +103,9 @@ export const Date = function () {
       case 'word':
 
         if (state.get.current().header.date.date.ordinal) {
-          value = ordinalWord(wordNumber(this.now.date()));
+          value = ordinalWord(wordNumber(this.now.getDate()));
         } else {
-          value = wordNumber(this.now.date());
+          value = wordNumber(this.now.getDate());
         }
 
         break;
@@ -91,9 +113,9 @@ export const Date = function () {
       case 'number':
 
         if (state.get.current().header.date.date.ordinal) {
-          value = this.now.format('Do');
+          value = ordinalNumber(this.now.getDate());
         } else {
-          value = this.now.format('D');
+          value = String(this.now.getDate());
         }
 
         break;
@@ -112,9 +134,9 @@ export const Date = function () {
 
       case 'word':
 
-        value = this.now.format('MMMM');
+        value = this.fmt.monthLong.format(this.now);
         if (state.get.current().header.date.month.length == 'short') {
-          value = value.substring(0, 3);
+          value = this.fmt.monthShort ? this.fmt.monthShort.format(this.now) : value.substring(0, 3);
         }
 
         break;
@@ -122,9 +144,9 @@ export const Date = function () {
       case 'number':
 
         if (state.get.current().header.date.month.ordinal) {
-          value = this.now.format('Mo');
+          value = ordinalNumber(this.now.getMonth() + 1);
         } else {
-          value = this.now.format('M');
+          value = String(this.now.getMonth() + 1);
         }
 
         break;
@@ -132,6 +154,22 @@ export const Date = function () {
     }
 
     return value;
+
+  };
+
+  this.string.iso = () => {
+
+    const twoDigits = (value) => String(value).padStart(2, '0');
+
+    return [this.now.getFullYear(), twoDigits(this.now.getMonth() + 1), twoDigits(this.now.getDate())].join('-');
+
+  };
+
+  this.isIso = () => {
+
+    const date = state.get.current().header.date;
+
+    return date.format === 'iso' && date.date.show && date.month.show;
 
   };
 
@@ -143,13 +181,13 @@ export const Date = function () {
 
       case 'word':
 
-        value = wordNumber(this.now.format('YYYY'));
+        value = wordNumber(this.now.getFullYear());
 
         break;
 
       case 'number':
 
-        value = this.now.format('YYYY');
+        value = String(this.now.getFullYear());
 
         break;
 
@@ -183,6 +221,12 @@ export const Date = function () {
 
           break;
 
+        case 'iso':
+
+          this.element.date.appendChild(this.element.iso);
+
+          break;
+
         case 'month-date':
 
           if (state.get.current().header.date.month.show) {
@@ -209,7 +253,7 @@ export const Date = function () {
 
     }
 
-    if (state.get.current().header.date.year.show) {
+    if (state.get.current().header.date.year.show && !this.isIso()) {
       this.element.date.appendChild(this.element.year);
     }
 
@@ -252,29 +296,40 @@ export const Date = function () {
 
   this.update = () => {
 
-    this.assemble();
+    this.now = new globalThis.Date();
 
-    this.now = moment();
+    // Only re-assemble when the visible date-config slice changes.
+    // On a normal tick the key matches and the DOM teardown is skipped.
+    const d = state.get.current().header.date;
+    const configKey = d.day.show + '|' + d.date.show + '|' + d.month.show + '|' + d.year.show + '|'
+      + d.format + '|' + d.separator.show + '|' + d.separator.text;
 
-    if (state.get.current().header.date.day.show) {
+    if (configKey !== this.lastConfigKey) {
+      this.assemble();
+      this.lastConfigKey = configKey;
+    }
+
+    if (d.day.show) {
       this.element.day.innerHTML = this.string.day();
     }
 
-    if (state.get.current().header.date.date.show) {
+    if (d.date.show) {
       this.element.dateOfMonth.innerHTML = this.string.dateOfMonth();
     }
 
-    if (state.get.current().header.date.month.show) {
+    if (d.month.show) {
       this.element.month.innerHTML = this.string.month();
     }
 
-    if (state.get.current().header.date.year.show) {
+    if (this.isIso()) {
+      this.element.iso.textContent = this.string.iso();
+    }
+
+    if (d.year.show) {
       this.element.year.innerHTML = this.string.year();
     }
 
   };
-
-  this.assemble();
 
   this.update();
 

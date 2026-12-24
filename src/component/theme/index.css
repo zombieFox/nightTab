@@ -12,7 +12,7 @@
 }
 
 :root {
-  --theme-font-display-name: "Fjalla One", sans-serif;
+  --theme-font-display-name: "Fjalla One", "Oswald", sans-serif;
   --theme-font-display-weight: 400;
   --theme-font-display-style: "normal";
   --theme-font-ui-name: "Open Sans", sans-serif;
@@ -348,4 +348,59 @@
 .is-theme-background-type-image .theme-background-type-image,
 .is-theme-background-type-video .theme-background-type-video {
   opacity: 1;
+}
+
+/* glass, blurs what is behind and catches light on the edges */
+:root {
+  --theme-glass-filter: blur(0.9em) saturate(180%);
+  --theme-glass-edge: inset 0 1px 1px rgba(255, 255, 255, 0.75), inset 1px 0 1px rgba(255, 255, 255, 0.3), inset 0 -1px 1px rgba(255, 255, 255, 0.35), inset 0 0 1.2em rgba(255, 255, 255, 0.18);
+  --theme-glass-lift: 0 0.4em 1.4em rgba(0, 0, 0, 0.14);
+}
+
+.is-theme-glass.is-theme-style-dark {
+  --theme-glass-edge: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 1px 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px 1px rgba(255, 255, 255, 0.16), inset 0 0 1.2em rgba(255, 255, 255, 0.07);
+  --theme-glass-lift: 0 0.4em 1.6em rgba(0, 0, 0, 0.35);
+}
+
+.is-theme-glass .group-body .bookmark-front,
+.is-theme-glass .search input[type="search"],
+.is-theme-glass .toolbar .form-group,
+.is-theme-glass .group-toolbar .form-group {
+  -webkit-backdrop-filter: var(--theme-glass-filter);
+  backdrop-filter: var(--theme-glass-filter);
+}
+
+.is-theme-glass .toolbar .form-group,
+.is-theme-glass .group-toolbar .form-group {
+  border-radius: calc(var(--theme-radius) * 0.01em);
+}
+
+.is-theme-glass .group-body .bookmark {
+  border-radius: calc(var(--theme-radius) * 0.01em);
+  box-shadow: var(--theme-glass-lift);
+}
+
+.is-theme-glass .group-body .bookmark-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--theme-glass-edge);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.is-theme-glass .search input[type="search"],
+.is-theme-glass .toolbar .form-group,
+.is-theme-glass .group-toolbar .form-group {
+  box-shadow: var(--theme-glass-edge), var(--theme-glass-lift);
+}
+
+/* the accent line would show through the glass */
+.is-theme-glass:not(.is-bookmark-edit) .group-body .bookmark:not(:hover):not(:focus-within) .bookmark-back {
+  visibility: hidden;
+}
+
+.is-theme-glass.is-bookmark-line-show:not(.is-bookmark-edit) .group-body .bookmark:not(:hover):not(:focus-within) .bookmark-front {
+  height: 100%;
 }

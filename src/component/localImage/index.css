@@ -1,0 +1,31 @@
+.local-image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75em;
+}
+
+.local-image-list:empty {
+  display: none;
+}
+
+.local-image-item {
+  position: relative;
+  width: 8em;
+  height: 5em;
+  background-color: hsl(var(--theme-primary-030));
+  border-radius: calc(var(--theme-radius) * 0.005em);
+  overflow: hidden;
+}
+
+.local-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.local-image-item .button {
+  position: absolute;
+  top: 0;
+  right: 0;
+}

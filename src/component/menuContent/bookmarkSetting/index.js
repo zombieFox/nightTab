@@ -27,6 +27,7 @@ const bookmarkSetting = {};
 bookmarkSetting.control = {
   general: {},
   style: {},
+  column: {},
   orientation: {},
   sort: {}
 };
@@ -36,11 +37,17 @@ bookmarkSetting.disable = () => {
   if (state.get.current().bookmark.show) {
     bookmarkSetting.control.general.size.enable();
     bookmarkSetting.control.general.urlShow.enable();
+    bookmarkSetting.control.general.urlName.enable();
     bookmarkSetting.control.general.lineShow.enable();
     bookmarkSetting.control.general.shadowShow.enable();
     bookmarkSetting.control.general.hoverScaleShow.enable();
     bookmarkSetting.control.general.newTab.enable();
+    bookmarkSetting.control.general.contextMenu.enable();
     bookmarkSetting.control.style.enable();
+    bookmarkSetting.control.column.fixed.enable();
+    bookmarkSetting.control.column.count.enable();
+    bookmarkSetting.control.column.justify.enable();
+    bookmarkSetting.control.column.justifyHelper.enable();
     bookmarkSetting.control.orientation.orientationElement.enable();
     bookmarkSetting.control.orientation.orientationHelper.enable();
     bookmarkSetting.control.sort.letter.enable();
@@ -49,11 +56,17 @@ bookmarkSetting.disable = () => {
   } else {
     bookmarkSetting.control.general.size.disable();
     bookmarkSetting.control.general.urlShow.disable();
+    bookmarkSetting.control.general.urlName.disable();
     bookmarkSetting.control.general.lineShow.disable();
     bookmarkSetting.control.general.shadowShow.disable();
     bookmarkSetting.control.general.hoverScaleShow.disable();
     bookmarkSetting.control.general.newTab.disable();
+    bookmarkSetting.control.general.contextMenu.disable();
     bookmarkSetting.control.style.disable();
+    bookmarkSetting.control.column.fixed.disable();
+    bookmarkSetting.control.column.count.disable();
+    bookmarkSetting.control.column.justify.disable();
+    bookmarkSetting.control.column.justifyHelper.disable();
     bookmarkSetting.control.orientation.orientationElement.disable();
     bookmarkSetting.control.orientation.orientationHelper.disable();
     bookmarkSetting.control.sort.letter.disable();
@@ -120,6 +133,24 @@ bookmarkSetting.general = (parent) => {
     }
   });
 
+  bookmarkSetting.control.general.urlName = new Control_checkbox({
+    object: state.get.current(),
+    id: 'bookmark-url-name',
+    path: 'bookmark.url.name',
+    labelText: message.get('menuContentBookmarkGeneralUrlName'),
+    action: () => {
+
+      groupAndBookmark.render();
+
+      if (bookmarkSetting.edge.general.size && bookmark.tile.current.length > 0) {
+        bookmarkSetting.edge.general.size.update.primary(bookmark.tile.current[0].tile());
+      }
+
+      data.save();
+
+    }
+  });
+
   bookmarkSetting.control.general.lineShow = new Control_checkbox({
     object: state.get.current(),
     id: 'bookmark-line-show',
@@ -152,6 +183,15 @@ bookmarkSetting.general = (parent) => {
       applyCSSState('bookmark.hoverScale.show');
       data.save();
     }
+  });
+
+  bookmarkSetting.control.general.contextMenu = new Control_checkbox({
+    object: state.get.current(),
+    id: 'bookmark-contextMenu',
+    path: 'bookmark.contextMenu',
+    labelText: message.get('menuContentBookmarkGeneralContextMenuLabel'),
+    description: message.get('menuContentBookmarkGeneralContextMenuDescription'),
+    action: () => { data.save(); }
   });
 
   bookmarkSetting.control.general.newTab = new Control_checkbox({
@@ -206,10 +246,12 @@ bookmarkSetting.general = (parent) => {
 
   bookmarkSetting.control.general.area = node('div', [
     bookmarkSetting.control.general.urlShow.wrap(),
+    bookmarkSetting.control.general.urlName.wrap(),
     bookmarkSetting.control.general.lineShow.wrap(),
     bookmarkSetting.control.general.shadowShow.wrap(),
     bookmarkSetting.control.general.hoverScaleShow.wrap(),
     bookmarkSetting.control.general.newTab.wrap(),
+    bookmarkSetting.control.general.contextMenu.wrap(),
     bookmarkSetting.control.general.size.wrap()
   ]);
 
@@ -288,6 +330,94 @@ bookmarkSetting.style = (parent) => {
   parent.appendChild(
     node('div', [
       bookmarkSetting.control.style.wrap(),
+    ])
+  );
+
+};
+
+bookmarkSetting.column = (parent) => {
+
+  bookmarkSetting.control.column.fixed = new Control_checkbox({
+    object: state.get.current(),
+    id: 'bookmark-column-fixed',
+    path: 'bookmark.column.fixed',
+    labelText: message.get('menuContentBookmarkColumnFixedLabel'),
+    description: message.get('menuContentBookmarkColumnFixedDescription'),
+    action: () => {
+      bookmark.column.render();
+      bookmarkSetting.control.column.collapse.update();
+      data.save();
+    }
+  });
+
+  bookmarkSetting.control.column.count = new Control_slider({
+    object: state.get.current(),
+    path: 'bookmark.column.count',
+    id: 'bookmark-column-count',
+    labelText: message.get('menuContentBookmarkColumnCount'),
+    value: state.get.current().bookmark.column.count,
+    defaultValue: state.get.default().bookmark.column.count,
+    min: state.get.minMax().bookmark.column.count.min,
+    max: state.get.minMax().bookmark.column.count.max,
+    action: () => {
+      bookmark.column.render();
+      if (state.get.current().bookmark.show && bookmark.tile.current.length > 0 && bookmarkSetting.edge.general.size) { bookmarkSetting.edge.general.size.track(); }
+      data.save();
+    },
+    mouseDownAction: () => {
+      if (state.get.current().bookmark.show && bookmark.tile.current.length > 0 && bookmarkSetting.edge.general.size) { bookmarkSetting.edge.general.size.show(); }
+    },
+    mouseUpAction: () => {
+      if (state.get.current().bookmark.show && bookmark.tile.current.length > 0 && bookmarkSetting.edge.general.size) { bookmarkSetting.edge.general.size.hide(); }
+    }
+  });
+
+  bookmarkSetting.control.column.justify = new Control_radio({
+    object: state.get.current(),
+    label: message.get('menuContentBookmarkColumnJustifyLabel'),
+    radioGroup: [
+      { id: 'bookmark-item-justify-fill', labelText: message.get('menuContentBookmarkColumnJustifyFill'), value: 'fill' },
+      { id: 'bookmark-item-justify-left', labelText: message.get('menuContentBookmarkColumnJustifyLeft'), value: 'left' },
+      { id: 'bookmark-item-justify-center', labelText: message.get('menuContentBookmarkColumnJustifyCenter'), value: 'center' },
+      { id: 'bookmark-item-justify-right', labelText: message.get('menuContentBookmarkColumnJustifyRight'), value: 'right' }
+    ],
+    groupName: 'bookmark-item-justify',
+    path: 'bookmark.item.justify',
+    action: () => {
+      applyCSSClass('bookmark.item.justify');
+      data.save();
+    }
+  });
+
+  bookmarkSetting.control.column.justifyHelper = new Control_helperText({
+    text: [message.get('menuContentBookmarkColumnJustifyHelperPara1')]
+  });
+
+  bookmarkSetting.control.column.collapse = new Collapse({
+    type: 'checkbox',
+    checkbox: bookmarkSetting.control.column.fixed,
+    target: [{
+      content: node('div', [
+        bookmarkSetting.control.column.count.wrap()
+      ])
+    }]
+  });
+
+  parent.appendChild(
+    node('div', [
+      bookmarkSetting.control.column.fixed.wrap(),
+      form.wrap({
+        children: [
+          form.indent({
+            children: [
+              bookmarkSetting.control.column.collapse.collapse()
+            ]
+          })
+        ]
+      }),
+      node('hr'),
+      bookmarkSetting.control.column.justify.inline(),
+      bookmarkSetting.control.column.justifyHelper.wrap()
     ])
   );
 

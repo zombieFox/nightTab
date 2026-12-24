@@ -8,6 +8,7 @@ import { bookmark } from '../bookmark';
 import { groupAndBookmark } from '../groupAndBookmark';
 
 import { Button } from '../button';
+import { contextMenu } from '../contextMenu';
 import { Modal } from '../modal';
 import { GroupForm } from '../groupForm';
 import { StagedGroup } from '../stagedGroup';
@@ -38,6 +39,65 @@ export const GroupArea = function({
       group: node('div|class:group-toolbar-group form-group form-group-horizontal')
     },
     body: node('div|class:group-body')
+  };
+
+  this.action = {
+    edit: () => {
+
+      let newGroupData = new StagedGroup();
+
+      newGroupData.group = JSON.parse(JSON.stringify(groupData.group));
+
+      newGroupData.position = JSON.parse(JSON.stringify(groupData.position));
+
+      newGroupData.type.existing = true;
+
+      const groupForm = new GroupForm({ groupData: newGroupData });
+
+      const editModal = new Modal({
+        heading: isValidString(newGroupData.group.name.text) ? `${message.get('groupEditHeadingName')} ${newGroupData.group.name.text}` : message.get('groupEditHeadingUnnamed'),
+        content: groupForm.form(),
+        successText: message.get('groupEditSuccessText'),
+        cancelText: message.get('groupEditCancelText'),
+        width: 40,
+        successAction: () => {
+
+          group.item.mod.edit(newGroupData);
+
+          groupAndBookmark.render();
+
+          data.save();
+
+        }
+      });
+
+      editModal.open();
+
+    },
+    remove: () => {
+
+      const removeModal = new Modal({
+        heading: isValidString(groupData.group.name.text) ? `${message.get('groupRemoveHeadingName')} ${groupData.group.name.text}` : message.get('groupRemoveHeadingUnnamed'),
+        content: message.get('groupRemoveContent'),
+        successText: message.get('groupRemoveSuccessText'),
+        cancelText: message.get('groupRemoveCancelText'),
+        width: 'small',
+        successAction: () => {
+
+          group.item.mod.remove(groupData);
+
+          layout.area.assemble();
+
+          groupAndBookmark.render();
+
+          data.save();
+
+        }
+      });
+
+      removeModal.open();
+
+    }
   };
 
   this.control = {};
@@ -104,38 +164,7 @@ export const GroupArea = function({
       style: ['line'],
       title: message.get('groupAreaControlEdit'),
       classList: ['group-control-button', 'group-control-edit'],
-      func: () => {
-
-        let newGroupData = new StagedGroup();
-
-        newGroupData.group = JSON.parse(JSON.stringify(groupData.group));
-
-        newGroupData.position = JSON.parse(JSON.stringify(groupData.position));
-
-        newGroupData.type.existing = true;
-
-        const groupForm = new GroupForm({ groupData: newGroupData });
-
-        const editModal = new Modal({
-          heading: isValidString(newGroupData.group.name.text) ? `${message.get('groupEditHeadingName')} ${newGroupData.group.name.text}` : message.get('groupEditHeadingUnnamed'),
-          content: groupForm.form(),
-          successText: message.get('groupEditSuccessText'),
-          cancelText: message.get('groupEditCancelText'),
-          width: 40,
-          successAction: () => {
-
-            group.item.mod.edit(newGroupData);
-
-            groupAndBookmark.render();
-
-            data.save();
-
-          }
-        });
-
-        editModal.open();
-
-      }
+      func: () => { this.action.edit(); }
     }),
     remove: new Button({
       text: message.get('groupAreaControlRemove'),
@@ -144,30 +173,7 @@ export const GroupArea = function({
       style: ['line'],
       title: message.get('groupAreaControlRemove'),
       classList: ['group-control-button', 'group-control-remove'],
-      func: () => {
-
-        const removeModal = new Modal({
-          heading: isValidString(groupData.group.name.text) ? `${message.get('groupRemoveHeadingName')} ${groupData.group.name.text}` : message.get('groupRemoveHeadingUnnamed'),
-          content: message.get('groupRemoveContent'),
-          successText: message.get('groupRemoveSuccessText'),
-          cancelText: message.get('groupRemoveCancelText'),
-          width: 'small',
-          successAction: () => {
-
-            group.item.mod.remove(groupData);
-
-            layout.area.assemble();
-
-            groupAndBookmark.render();
-
-            data.save();
-
-          }
-        });
-
-        removeModal.open();
-
-      }
+      func: () => { this.action.remove(); }
     })
   };
 
@@ -185,20 +191,29 @@ export const GroupArea = function({
     }),
     open: () => {
 
-      if ('tabs' in chrome) {
+      // Cross-browser API: Safari/Firefox expose `browser.*`, Chrome/Edge
+      // expose `chrome.*`. Safari 16+ does alias `chrome` for compatibility,
+      // but referencing the unprefixed `chrome` global directly throws
+      // ReferenceError in some Safari extension contexts. Detect the right
+      // namespace and fall through cleanly if neither is present.
+      const browserAPI = (typeof browser !== 'undefined') ? browser
+        : (typeof chrome !== 'undefined') ? chrome : null;
+
+      if (browserAPI && browserAPI.tabs) {
+
+        // a copy, so the first Bookmark is not taken out of the Group
+        const [first, ...rest] = groupData.group.items;
 
         if (state.get.current().bookmark.newTab) {
 
           groupData.group.items.forEach((item) => {
-            chrome.tabs.create({ url: item.url });
+            browserAPI.tabs.create({ url: item.url });
           });
 
         } else {
 
-          const first = groupData.group.items.shift();
-
-          groupData.group.items.forEach((item) => {
-            chrome.tabs.create({ url: item.url });
+          rest.forEach((item) => {
+            browserAPI.tabs.create({ url: item.url });
           });
 
           window.location.href = first.url;
@@ -219,12 +234,28 @@ export const GroupArea = function({
       iconName: 'arrowKeyboardUp',
       classList: ['group-toolbar-button', 'group-toolbar-collapse'],
       func: () => {
-        this.collapse.toggle();
-        this.collapse.video();
-        this.update.style();
-        data.save();
+        this.collapse.change();
       }
     }),
+    change: () => {
+
+      this.collapse.toggle();
+      this.collapse.video();
+      this.update.style();
+
+      if (state.get.current().group.oneOpen && !groupData.group.collapse) {
+        group.area.current.forEach((item) => {
+          if (item !== this && !item.data.group.collapse && item.data.group.toolbar.collapse.show) {
+            item.collapse.toggle();
+            item.collapse.video();
+            item.update.style();
+          }
+        });
+      }
+
+      data.save();
+
+    },
     toggle: () => {
 
       if (groupData.group.collapse) {
@@ -352,6 +383,25 @@ export const GroupArea = function({
     }
 
   };
+
+  this.element.header.addEventListener('contextmenu', (event) => {
+
+    if (!state.get.current().bookmark.contextMenu) { return; }
+
+    const menuItem = [
+      { text: message.get('contextMenuGroupAdd'), iconName: 'addBookmark', action: () => { bookmark.add.render({ groupIndex: groupData.position.origin }); } },
+      { text: message.get(groupData.group.collapse ? 'contextMenuGroupExpand' : 'contextMenuGroupCollapse'), iconName: groupData.group.collapse ? 'unfoldMore' : 'unfoldLess', action: this.collapse.change },
+      { text: message.get('contextMenuGroupEdit'), iconName: 'edit', action: this.action.edit },
+      { text: message.get('contextMenuGroupRemove'), iconName: 'cross', action: this.action.remove }
+    ];
+
+    if (groupData.group.items.length > 0) {
+      menuItem.unshift({ text: message.get('groupAreaControlOpenAll'), iconName: 'openAll', action: this.openAll.open });
+    }
+
+    contextMenu.open({ event: event, menuItem: menuItem });
+
+  });
 
   this.clear = () => {
 

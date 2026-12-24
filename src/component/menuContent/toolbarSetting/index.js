@@ -5,6 +5,7 @@ import { data } from '../../data';
 import { header } from '../../header';
 import { layout } from '../../layout';
 import { toolbar } from '../../toolbar';
+import { todo } from '../../todo';
 
 import { Edge } from '../../edge';
 
@@ -239,11 +240,40 @@ toolbarSetting.controls = (parent) => {
     }
   });
 
+  toolbarSetting.control.controls.todo = new Control_checkbox({
+    object: state.get.current(),
+    id: 'toolbar-todo-show',
+    path: 'toolbar.todo.show',
+    labelText: message.get('menuContentToolbarControlsTodoLabel'),
+    description: message.get('menuContentToolbarControlsTodoDescription'),
+    action: () => {
+      state.get.current().todo.open = state.get.current().toolbar.todo.show;
+      toolbar.current.update.control();
+      todo.render();
+      data.save();
+    }
+  });
+
+  toolbarSetting.control.controls.hide = new Control_checkbox({
+    object: state.get.current(),
+    id: 'toolbar-hide',
+    path: 'toolbar.hide',
+    labelText: message.get('menuContentToolbarControlsHideLabel'),
+    description: message.get('menuContentToolbarControlsHideDescription'),
+    action: () => {
+      applyCSSState('toolbar.hide');
+      data.save();
+    }
+  });
+
   parent.appendChild(
     node('div', [
       toolbarSetting.control.controls.accent.wrap(),
       toolbarSetting.control.controls.add.wrap(),
-      toolbarSetting.control.controls.edit.wrap()
+      toolbarSetting.control.controls.edit.wrap(),
+      toolbarSetting.control.controls.todo.wrap(),
+      node('hr'),
+      toolbarSetting.control.controls.hide.wrap()
     ])
   );
 

@@ -10,6 +10,7 @@ export const customThemeDefault = () => {
     radius: state.get.current().theme.radius,
     shadow: state.get.current().theme.shadow,
     style: state.get.current().theme.style,
+    glass: state.get.current().theme.glass,
     shade: state.get.current().theme.shade,
     opacity: state.get.current().theme.opacity,
     layout: state.get.current().theme.layout,

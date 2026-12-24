@@ -1,0 +1,35 @@
+.group-tab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin-bottom: calc(var(--layout-space) * var(--layout-gutter) * 1.5);
+}
+
+.is-group-area-justify-center .group-tab {
+  justify-content: center;
+}
+
+.is-group-area-justify-right .group-tab {
+  justify-content: flex-end;
+}
+
+.group-tab-item {
+  max-width: 16em;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group.is-group-tab-hidden {
+  display: none;
+}
+
+html:not(.is-group-edit) .is-group-tab-name .group-name {
+  display: none;
+}
+
+.is-theme-glass .group-tab-item {
+  -webkit-backdrop-filter: var(--theme-glass-filter);
+  backdrop-filter: var(--theme-glass-filter);
+}

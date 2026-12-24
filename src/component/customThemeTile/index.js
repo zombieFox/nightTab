@@ -60,11 +60,16 @@ export const CustomThemeTile = function({
 
         state.get.current().theme.background = newCustomThemeData.theme.background;
 
+        // fill in anything older themes do not have
+        state.get.current().theme.background.image = { ...state.get.default().theme.background.image, ...state.get.current().theme.background.image };
+
         state.get.current().theme.radius = newCustomThemeData.theme.radius;
 
         state.get.current().theme.shadow = newCustomThemeData.theme.shadow;
 
         state.get.current().theme.style = newCustomThemeData.theme.style;
+
+        state.get.current().theme.glass = newCustomThemeData.theme.glass === true;
 
         state.get.current().theme.shade = newCustomThemeData.theme.shade;
 
@@ -86,13 +91,15 @@ export const CustomThemeTile = function({
 
         theme.font.ui.load();
 
-        theme.background.image.render();
+        theme.background.image.load();
 
         theme.background.video.clear();
 
         theme.background.video.render();
 
         themeSetting.control.style.update();
+
+        themeSetting.control.glass.update();
 
         themeSetting.control.color.range.primary.h.update();
 
@@ -168,6 +175,8 @@ export const CustomThemeTile = function({
 
         themeSetting.control.background.image.url.update();
 
+        themeSetting.control.background.image.local.update();
+
         themeSetting.control.background.image.blur.update();
 
         themeSetting.control.background.image.grayscale.update();
@@ -177,6 +186,10 @@ export const CustomThemeTile = function({
         themeSetting.control.background.image.accent.update();
 
         themeSetting.control.background.image.opacity.update();
+
+        themeSetting.control.background.image.inactiveOpacity.update();
+
+        themeSetting.control.background.image.refresh.update();
 
         themeSetting.control.background.image.vignette.opacity.update();
 
@@ -299,6 +312,7 @@ export const CustomThemeTile = function({
         ]);
 
         applyCSSState([
+          'theme.glass',
           'theme.layout.divider.size'
         ]);
 

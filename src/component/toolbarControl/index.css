@@ -110,3 +110,10 @@
 .toolbar-item.form-input-button input[type="color"]:disabled:active+label {
   background-color: hsla(var(--button-background-disabled), calc(var(--theme-toolbar-opacity) / 100));
 }
+
+/* only show the toolbar when it is needed */
+@media (hover: hover) {
+  .is-toolbar-hide:not(.is-header-edit) .toolbar:not(:hover):not(:focus-within) .toolbar-control {
+    opacity: 0;
+  }
+}

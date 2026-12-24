@@ -1,0 +1,4 @@
+.bookmark-import-list {
+  max-height: 50vh;
+  overflow-y: auto;
+}

@@ -627,6 +627,64 @@ update.mod['7.5.0'] = function(data) {
 
 };
 
+update.mod['7.7.0'] = function(data) {
+
+  data.state.bookmark.item = { justify: 'fill' };
+
+  data.state.bookmark.column = { fixed: false, count: 5 };
+
+  return data;
+
+};
+
+update.mod['7.8.0'] = function(data) {
+
+  data.state.toolbar.hide = false;
+
+  data.state.bookmark.url.name = false;
+
+  [data.state.theme, ...data.state.theme.custom.all].forEach((item) => {
+    item.glass = false;
+
+    item.background.image.inactiveOpacity = 100;
+  });
+
+  [data.state.theme, ...data.state.theme.custom.all].forEach((item) => {
+    item.background.image.refresh = 0;
+  });
+
+  return data;
+
+};
+
+update.mod['7.9.0'] = function(data) {
+
+  data.state.autoBackup = { active: true };
+
+  data.state.bookmark.contextMenu = true;
+
+  data.state.group.startClosed = false;
+
+  data.state.group.oneOpen = false;
+
+  return data;
+
+};
+
+update.mod['8.0.0'] = function(data) {
+
+  data.state.group.tab = { show: false, active: 0 };
+
+  data.state.toolbar.todo = { show: false };
+
+  data.state.todo = { open: false, item: [] };
+
+  data.bookmark.forEach((item) => { item.page = ''; });
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object
