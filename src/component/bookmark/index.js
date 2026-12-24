@@ -549,6 +549,25 @@ bookmark.reset = () => {
 
 };
 
+bookmark.column = {
+  render: () => {
+
+    const html = document.querySelector('html');
+
+    applyCSSVar('bookmark.column.count');
+
+    applyCSSState('bookmark.column.fixed');
+
+    // a wide tile can not span 2 columns when there is only 1
+    if (state.get.current().bookmark.column.count === 1) {
+      html.classList.add('is-bookmark-column-single');
+    } else {
+      html.classList.remove('is-bookmark-column-single');
+    }
+
+  }
+};
+
 bookmark.init = () => {
   applyCSSVar([
     'bookmark.size'
@@ -565,6 +584,7 @@ bookmark.init = () => {
     'bookmark.line.show',
     'bookmark.url.show'
   ]);
+  bookmark.column.render();
   bookmark.area.render();
   bookmark.add.mod.close();
   bookmark.edit.render();

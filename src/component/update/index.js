@@ -627,6 +627,16 @@ update.mod['7.5.0'] = function(data) {
 
 };
 
+update.mod['7.7.0'] = function(data) {
+
+  data.state.bookmark.item = { justify: 'fill' };
+
+  data.state.bookmark.column = { fixed: false, count: 5 };
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object

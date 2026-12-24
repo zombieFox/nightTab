@@ -99,6 +99,47 @@
   grid-auto-flow: dense;
 }
 
+/* tiles keep their natural width, empty space goes to the sides */
+.is-bookmark-item-justify-left .group-body,
+.is-bookmark-item-justify-center .group-body,
+.is-bookmark-item-justify-right .group-body {
+  grid-template-columns: repeat(auto-fit, minmax(0, var(--group-cell-width)));
+}
+
+.is-bookmark-item-justify-left .group-body {
+  justify-content: start;
+}
+
+.is-bookmark-item-justify-center .group-body {
+  justify-content: center;
+}
+
+.is-bookmark-item-justify-right .group-body {
+  justify-content: end;
+}
+
+/* always the same number of columns, tiles only shrink when the sides run out of space */
+.is-bookmark-column-fixed .group-body {
+  grid-template-columns: repeat(var(--bookmark-column-count), minmax(0, var(--group-cell-width)));
+}
+
+.is-bookmark-column-fixed.is-bookmark-item-justify-fill .group-body {
+  grid-template-columns: repeat(var(--bookmark-column-count), minmax(0, 1fr));
+}
+
+/* keep tile shapes at every window size so the arrangement never changes */
+.is-bookmark-column-fixed .group-body > .bookmark-wide {
+  grid-column: span 2;
+}
+
+.is-bookmark-column-fixed .group-body > .bookmark-tall {
+  grid-row: span 2;
+}
+
+html.is-bookmark-column-fixed.is-bookmark-column-single .group-body > .bookmark-wide {
+  grid-column: auto;
+}
+
 .is-group-collapse .group-body {
   display: none;
 }

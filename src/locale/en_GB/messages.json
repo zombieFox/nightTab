@@ -151,6 +151,10 @@
     "message": "Style",
     "description": "Label for the settings menu navigation."
   },
+  "menuNavBookmarkSubNavColumn": {
+    "message": "Columns",
+    "description": "Label for the settings menu navigation."
+  },
   "menuNavBookmarkSubNavOrientation": {
     "message": "Orientation",
     "description": "Label for the settings menu navigation."
@@ -1550,6 +1554,42 @@
   "menuContentBookmarkStyleListDescription": {
     "message": "Short and wide Bookmark tiles.",
     "description": "Description for bookmark list style."
+  },
+  "menuContentBookmarkColumnFixedLabel": {
+    "message": "Fixed number of columns",
+    "description": "Label for fixed bookmark columns."
+  },
+  "menuContentBookmarkColumnFixedDescription": {
+    "message": "Bookmarks stay in the same columns when the window is resized.",
+    "description": "Description for fixed bookmark columns."
+  },
+  "menuContentBookmarkColumnCount": {
+    "message": "Columns",
+    "description": "Label for the number of bookmark columns."
+  },
+  "menuContentBookmarkColumnJustifyLabel": {
+    "message": "Bookmark alignment",
+    "description": "Label for bookmark alignment."
+  },
+  "menuContentBookmarkColumnJustifyFill": {
+    "message": "Fill",
+    "description": "Radio to stretch bookmarks across the bookmark area."
+  },
+  "menuContentBookmarkColumnJustifyLeft": {
+    "message": "Left",
+    "description": "Radio to align bookmarks left."
+  },
+  "menuContentBookmarkColumnJustifyCenter": {
+    "message": "Centre",
+    "description": "Radio to align bookmarks centre."
+  },
+  "menuContentBookmarkColumnJustifyRight": {
+    "message": "Right",
+    "description": "Radio to align bookmarks right."
+  },
+  "menuContentBookmarkColumnJustifyHelperPara1": {
+    "message": "Fill stretches Bookmarks across the Bookmark Area. Left, Centre and Right keep Bookmarks at their set size, and only shrink them when there is no more space.",
+    "description": "Helper text for bookmark alignment."
   },
   "menuContentBookmarkOrientationTop": {
     "message": "Top",

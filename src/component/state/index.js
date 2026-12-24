@@ -66,6 +66,8 @@ state.default = {
     hoverScale: { show: true },
     orientation: 'bottom',
     style: 'block',
+    item: { justify: 'fill' },
+    column: { fixed: false, count: 5 },
     newTab: false,
     edit: false,
     add: false,
@@ -123,7 +125,10 @@ state.minMax = {
     date: { size: { min: 50, max: 500 } },
     search: { size: { min: 50, max: 500 }, width: { size: { min: 10, max: 100 } } }
   },
-  bookmark: { size: { min: 50, max: 500 } },
+  bookmark: {
+    size: { min: 50, max: 500 },
+    column: { count: { min: 1, max: 20 } }
+  },
   group: {
     name: { size: { min: 50, max: 500 } },
     toolbar: { size: { min: 50, max: 500 } }
@@ -236,7 +241,7 @@ state.option = {
     search: { width: { by: ['auto', 'custom'] }, text: { justify: ['left', 'center', 'right'] } }
   },
   bookmark: {
-    item: { justify: ['left', 'center', 'right'] },
+    item: { justify: ['fill', 'left', 'center', 'right'] },
     orientation: ['top', 'bottom'],
     style: ['block', 'list']
   },
