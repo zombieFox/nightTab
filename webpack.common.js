@@ -68,6 +68,9 @@ module.exports = {
           Object.entries(JSON.parse(content)).map(([key, value]) => [key, value.message])
         ))
       }, {
+        from: './src/wallpaper',
+        to: './wallpaper'
+      }, {
         from: './src/initialBackground.js',
         to: './initialBackground.js'
       }]

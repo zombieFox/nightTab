@@ -394,6 +394,18 @@ themeSetting.saved = (parent) => {
 
 themeSetting.style = (parent) => {
 
+  themeSetting.control.glass = new Control_checkbox({
+    object: state.get.current(),
+    id: 'theme-glass',
+    path: 'theme.glass',
+    labelText: message.get('menuContentThemeStyleGlassLabel'),
+    description: message.get('menuContentThemeStyleGlassDescription'),
+    action: () => {
+      applyCSSState('theme.glass');
+      data.save();
+    }
+  });
+
   themeSetting.control.style = new Control_radio({
     object: state.get.current(),
     radioGroup: [
@@ -412,7 +424,9 @@ themeSetting.style = (parent) => {
 
   parent.appendChild(
     node('div', [
-      themeSetting.control.style.wrap()
+      themeSetting.control.style.wrap(),
+      node('hr'),
+      themeSetting.control.glass.wrap()
     ])
   );
 

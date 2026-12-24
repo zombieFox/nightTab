@@ -644,6 +644,8 @@ update.mod['7.8.0'] = function(data) {
   data.state.bookmark.url.name = false;
 
   [data.state.theme, ...data.state.theme.custom.all].forEach((item) => {
+    item.glass = false;
+
     item.background.image.inactiveOpacity = 100;
   });
 

@@ -259,6 +259,14 @@
     "message": "Light mode",
     "description": "Radio for light mode."
   },
+  "menuContentThemeStyleGlassLabel": {
+    "message": "Glass",
+    "description": "Checkbox for the glass effect."
+  },
+  "menuContentThemeStyleGlassDescription": {
+    "message": "Blur what is behind Bookmarks, Search and the Toolbar. Works best with a background image and low opacity.",
+    "description": "Description for the glass effect."
+  },
   "menuContentThemeStyleAutomaticLabel": {
     "message": "Automatic",
     "description": "Radio for automatic light or dark mode."
@@ -1964,7 +1972,7 @@
     "description": "Change in this version."
   },
   "menuContentAppUpdate4": {
-    "message": "13 new Themes, including soft ones that follow light and dark mode.",
+    "message": "15 new Themes, including soft ones that follow light and dark mode, and a glass effect.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate5": {

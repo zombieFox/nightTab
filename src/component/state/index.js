@@ -107,6 +107,7 @@ state.default = {
     group: { toolbar: { opacity: 100 } },
     toolbar: { opacity: 100 },
     style: 'dark',
+    glass: false,
     radius: 25,
     shadow: 75,
     shade: { opacity: 30, blur: 0 },

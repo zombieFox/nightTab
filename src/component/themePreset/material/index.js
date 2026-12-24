@@ -57,7 +57,42 @@ const gradient = ({ name, hue, saturation, accent, start, end, angle }) => {
 
 };
 
+// see through surfaces on a bundled wallpaper
+const glass = ({ name, hue, saturation, contrast, accent, style, image, opacity }) => {
+
+  const preset = tonal({ name: name, hue: hue, saturation: saturation, accent: accent });
+
+  preset.style = style;
+
+  preset.glass = true;
+
+  preset.radius = 200;
+
+  preset.color.contrast = contrast;
+
+  preset.font = { display: { name: 'Inter', weight: 600, style: 'normal' }, ui: { name: 'Inter', weight: 500, style: 'normal' } };
+
+  preset.background.type = 'image';
+
+  preset.background.image.url = image;
+
+  preset.opacity.general = opacity;
+
+  preset.bookmark.item.opacity = opacity;
+
+  preset.toolbar.opacity = opacity;
+
+  preset.group.toolbar.opacity = opacity;
+
+  preset.header.search.opacity = opacity;
+
+  return preset;
+
+};
+
 export const material = [
+  glass({ name: 'Liquid', hue: 215, saturation: 45, contrast: { start: 10, end: 98 }, accent: { h: 222, s: 88, l: 42 }, style: 'light', image: 'wallpaper/liquid.jpg', opacity: 24 }),
+  glass({ name: 'Liquid Night', hue: 235, saturation: 35, contrast: { start: 9, end: 90 }, accent: { h: 196, s: 96, l: 76 }, style: 'dark', image: 'wallpaper/liquid-night.jpg', opacity: 22 }),
   tonal({ name: 'Lilac', hue: 262, saturation: 24, accent: { h: 262, s: 52, l: 60 } }),
   tonal({ name: 'Sage', hue: 135, saturation: 14, accent: { h: 142, s: 32, l: 45 } }),
   tonal({ name: 'Lagoon', hue: 188, saturation: 24, accent: { h: 189, s: 70, l: 38 } }),

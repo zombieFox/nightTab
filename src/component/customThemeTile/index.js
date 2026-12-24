@@ -69,6 +69,8 @@ export const CustomThemeTile = function({
 
         state.get.current().theme.style = newCustomThemeData.theme.style;
 
+        state.get.current().theme.glass = newCustomThemeData.theme.glass === true;
+
         state.get.current().theme.shade = newCustomThemeData.theme.shade;
 
         state.get.current().theme.opacity = newCustomThemeData.theme.opacity;
@@ -96,6 +98,8 @@ export const CustomThemeTile = function({
         theme.background.video.render();
 
         themeSetting.control.style.update();
+
+        themeSetting.control.glass.update();
 
         themeSetting.control.color.range.primary.h.update();
 
@@ -306,6 +310,7 @@ export const CustomThemeTile = function({
         ]);
 
         applyCSSState([
+          'theme.glass',
           'theme.layout.divider.size'
         ]);
 

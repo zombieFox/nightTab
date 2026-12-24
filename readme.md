@@ -39,7 +39,8 @@ The original nightTab is also available for [Chrome](https://chrome.google.com/w
 
 - A Safari app for Apple Silicon and Intel Macs
 - A fixed number of bookmark columns, and bookmark alignment
-- 13 more themes, including soft single colour themes that follow light and dark mode
+- 15 more themes, including soft single colour themes that follow light and dark mode
+- A glass effect for any theme
 - A language selector with 19 languages, including Slovenian and Simplified Chinese
 - Background images that change on a timer, or fade while you use another window
 - A Toolbar that only shows on hover, and Bookmark names on hover
@@ -97,6 +98,18 @@ These guides are from the original project and still apply:
 - `npm run build:safari` makes the Safari app in `/dist/safari/`. It needs a Mac with Xcode. Set `TEAM_ID` to sign it with your own certificate.
 
 # Screenshots
+
+## New themes in 7.8.0
+
+|  |  |
+|:-------------:|:-------------:|
+| ![Liquid theme](asset/screenshot/theme-liquid.jpg)<br>Liquid | ![Liquid Night theme](asset/screenshot/theme-liquid-night.jpg)<br>Liquid Night |
+| ![Lilac theme](asset/screenshot/theme-lilac.jpg)<br>Lilac | ![Sage theme](asset/screenshot/theme-sage.jpg)<br>Sage, dark mode |
+| ![Apricot theme](asset/screenshot/theme-apricot.jpg)<br>Apricot | ![Aurora theme](asset/screenshot/theme-aurora.jpg)<br>Aurora |
+| ![Dusk theme](asset/screenshot/theme-dusk.jpg)<br>Dusk | ![Trench theme](asset/screenshot/theme-trench.jpg)<br>Trench |
+| ![Orchid theme](asset/screenshot/theme-orchid.jpg)<br>Orchid | ![Lunar theme](asset/screenshot/theme-lunar.jpg)<br>Lunar |
+
+## Original screenshots
 
 [![nightTab Demo](asset/screenshot/screenshot-001.png)](https://zombiefox.github.io/nightTab/)
 [![nightTab Demo](asset/screenshot/screenshot-002.png)](https://zombiefox.github.io/nightTab/)

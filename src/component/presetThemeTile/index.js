@@ -61,6 +61,8 @@ export const PresetThemeTile = function ({
 
         state.get.current().theme.style = newPresetData.style;
 
+        state.get.current().theme.glass = newPresetData.glass === true;
+
         state.get.current().theme.shade = newPresetData.shade;
 
         state.get.current().theme.opacity = newPresetData.opacity;
@@ -88,6 +90,8 @@ export const PresetThemeTile = function ({
         theme.background.video.render();
 
         themeSetting.control.style.update();
+
+        themeSetting.control.glass.update();
 
         themeSetting.control.color.range.primary.h.update();
 
@@ -298,6 +302,7 @@ export const PresetThemeTile = function ({
         ]);
 
         applyCSSState([
+          'theme.glass',
           'theme.layout.divider.size'
         ]);
 

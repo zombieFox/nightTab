@@ -612,6 +612,7 @@ theme.init = () => {
     'theme.bookmark.color.by'
   ]);
   applyCSSState([
+    'theme.glass',
     'theme.layout.divider.size',
     'theme.accent.cycle.active'
   ]);
