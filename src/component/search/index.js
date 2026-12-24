@@ -11,6 +11,7 @@ import { Control_text } from '../control/text';
 import { node } from '../../utility/node';
 import { trimString } from '../../utility/trimString';
 import { isValidString } from '../../utility/isValidString';
+import { searchUrl } from '../../utility/searchUrl';
 
 import './index.css';
 
@@ -101,46 +102,41 @@ export const Search = function () {
 
   this.engine = {};
 
-  this.engine.set = () => {
+  this.engine.url = () => {
 
-    switch (state.get.current().header.search.engine.selected) {
+    const engine = state.get.current().header.search.engine;
 
-      case 'custom':
+    const term = trimString(this.element.input.text.value);
 
-        if (isValidString(state.get.current().header.search.engine.custom.queryName) && isValidString(state.get.current().header.search.engine.custom.url)) {
+    if (engine.selected === 'custom') {
 
-          this.element.input.text.name = state.get.current().header.search.engine.custom.queryName;
-
-          this.element.form.setAttribute('action', state.get.current().header.search.engine.custom.url);
-
-        } else {
-
-          this.element.input.text.name = '';
-
-          this.element.form.setAttribute('action', '');
-
-        }
-
-        break;
-
-      default:
-
-        this.element.input.text.name = 'q';
-
-        this.element.form.setAttribute('action', searchEnginePreset[state.get.current().header.search.engine.selected].url);
-
-        break;
+      return searchUrl({ url: engine.custom.url, queryName: engine.custom.queryName, term: term });
 
     }
 
-    if (state.get.current().header.search.newTab) {
-      this.element.form.setAttribute('target', '_blank');
-    }
+    return searchUrl({ url: searchEnginePreset[engine.selected].url, term: term });
 
   };
 
   this.engine.bind = () => {
-    this.element.input.addEventListener();
+
+    // a form would drop everything after the ? in the engine url, so open the address directly
+    this.element.form.addEventListener('submit', (event) => {
+
+      event.preventDefault();
+
+      const url = this.engine.url();
+
+      if (!url) { return; }
+
+      if (state.get.current().header.search.newTab) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        window.location.href = url;
+      }
+
+    });
+
   };
 
   this.performSearch = () => {
@@ -268,7 +264,7 @@ export const Search = function () {
 
   this.placeholder();
 
-  this.engine.set();
+  this.engine.bind();
 
   this.clearSearch();
 

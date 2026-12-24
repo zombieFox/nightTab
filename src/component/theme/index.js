@@ -320,6 +320,25 @@ theme.style = {
   }
 };
 
+// remembers the page colour so initialBackground.js can use it the next time a tab opens
+theme.startup = {
+  save: () => {
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light';
+
+    localStorage.setItem(APP_NAME + 'Background' + scheme, getComputedStyle(document.documentElement).backgroundColor);
+  },
+  bind: () => {
+    window.addEventListener('pagehide', theme.startup.save);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { theme.startup.save(); }
+    });
+  },
+  clear: () => {
+    document.documentElement.style.removeProperty('background-color');
+  }
+};
+
 theme.background = {
   element: {
     background: node('div|class:background'),
@@ -540,6 +559,8 @@ theme.init = () => {
     'theme.layout.divider.size',
     'theme.accent.cycle.active'
   ]);
+  theme.startup.clear();
+  theme.startup.bind();
 };
 
 export { theme };

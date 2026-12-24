@@ -13,3 +13,14 @@ if (localStorage.getItem('nightTabStyle')) {
   }
   document.querySelector('head').appendChild(style);
 }
+
+// paint the last used background colour straight away, so there is no flash before nightTab has loaded
+(() => {
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Dark' : 'Light';
+
+  const color = localStorage.getItem('nightTabBackground' + scheme);
+
+  if (color) {
+    document.documentElement.style.backgroundColor = color;
+  }
+})();

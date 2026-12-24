@@ -19,6 +19,7 @@ import { koto } from './koto';
 import { lex } from './lex';
 import { macaroon } from './macaroon';
 import { marker } from './marker';
+import { material } from './material';
 import { midnight } from './midnight';
 import { mint } from './mint';
 import { neon } from './neon';
@@ -51,6 +52,7 @@ themePreset.get = () => {
     app,
     black,
     white,
+    ...material,
     acrid,
     aerial,
     azure,

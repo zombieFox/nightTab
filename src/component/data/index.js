@@ -118,7 +118,35 @@ data.import = {
       closeAction: () => { data.import.reset(); }
     });
 
+    // everything above can fail on a damaged backup, so only leave the menu once it has worked
+    menu.close();
+
     importModal.open();
+  },
+  timer: null,
+  start: ({
+    dataToImport = false,
+    name = '',
+    feedback = false
+  } = {}) => {
+    data.feedback.clear.render(feedback);
+
+    data.feedback.success.render(feedback, name);
+
+    clearTimeout(data.import.timer);
+
+    // a short pause so the success message can be read
+    data.import.timer = setTimeout(() => {
+      try {
+        data.import.render(dataToImport);
+      } catch (error) {
+        console.error('restore failed', error);
+
+        data.feedback.clear.render(feedback);
+
+        data.feedback.fail.restore.render(feedback, name);
+      }
+    }, 600);
   }
 };
 
@@ -131,13 +159,7 @@ data.validate = {
       if (isJson(clipboardData)) {
         // is this JSON from this app
         if (JSON.parse(clipboardData)[APP_NAME] || JSON.parse(clipboardData)[APP_NAME.toLowerCase()]) {
-          data.feedback.clear.render(feedback);
-
-          data.feedback.success.render(feedback, 'Clipboard data', () => {
-            menu.close();
-
-            data.import.render(clipboardData);
-          });
+          data.import.start({ dataToImport: clipboardData, name: 'Clipboard data', feedback: feedback });
         } else {
           data.feedback.clear.render(feedback);
 
@@ -164,43 +186,36 @@ data.validate = {
     // make new file reader
     const reader = new window.FileReader();
 
+    const file = fileList.item(0);
+
+    const fileName = file.name;
+
     // define the on load event for the reader
     reader.onload = (event) => {
       // is this a JSON file
       if (isJson(event.target.result)) {
         // is this JSON from this app
         if (JSON.parse(event.target.result)[APP_NAME] || JSON.parse(event.target.result)[APP_NAME.toLowerCase()]) {
-          data.feedback.clear.render(feedback);
-
-          data.feedback.success.render(feedback, fileList[0].name, () => {
-            menu.close();
-
-            data.import.render(event.target.result);
-          });
-
-          if (input) { input.value = ''; }
+          data.import.start({ dataToImport: event.target.result, name: fileName, feedback: feedback });
         } else {
           data.feedback.clear.render(feedback);
 
-          data.feedback.fail.notAppJson.render(feedback, fileList[0].name);
-
-          if (input) { input.value = ''; }
+          data.feedback.fail.notAppJson.render(feedback, fileName);
         }
       } else {
         // not a JSON file
 
         data.feedback.clear.render(feedback);
 
-        data.feedback.fail.notJson.render(feedback, fileList[0].name);
-
-        if (input) {
-          input.value = '';
-        }
+        data.feedback.fail.notJson.render(feedback, fileName);
       }
+
+      // clear the input so the same file can be picked again
+      if (input) { input.input.value = ''; }
     };
 
     // invoke the reader
-    reader.readAsText(fileList.item(0));
+    reader.readAsText(file);
   }
 };
 
@@ -458,18 +473,21 @@ data.feedback.clear = {
 };
 
 data.feedback.success = {
-  render: (feedback, filename, action) => {
+  render: (feedback, filename) => {
     feedback.appendChild(node(`p:${message.get('dataFeedbackSuccess')}|class:muted small`));
-
-    feedback.appendChild(node('p:' + filename));
-
-    if (action) {
-      data.feedback.animation.set.render(feedback, 'is-pop', action);
-    }
+    feedback.appendChild(complexNode({ tag: 'p', text: filename }));
+    data.feedback.animation.set.render(feedback, 'is-pop');
   }
 };
 
 data.feedback.fail = {
+  restore: {
+    render: (feedback, filename) => {
+      feedback.appendChild(node(`p:${message.get('dataFeedbackFailRestore')}|class:small muted`));
+      feedback.appendChild(complexNode({ tag: 'p', text: filename }));
+      data.feedback.animation.set.render(feedback, 'is-shake');
+    }
+  },
   notJson: {
     render: (feedback, filename) => {
       feedback.appendChild(node(`p:${message.get('dataFeedbackFailNotJson')}|class:small muted`));
@@ -495,17 +513,12 @@ data.feedback.fail = {
 
 data.feedback.animation = {
   set: {
-    render: (feedback, animationClass, action) => {
+    render: (feedback, animationClass) => {
       feedback.classList.add(animationClass);
 
-      const animationEndAction = () => {
-        if (action) {
-          action();
-        }
+      feedback.addEventListener('animationend', () => {
         data.feedback.animation.reset.render(feedback);
-      };
-
-      feedback.addEventListener('animationend', animationEndAction);
+      }, { once: true });
     }
   },
   reset: {
@@ -513,7 +526,6 @@ data.feedback.animation = {
       feedback.classList.remove('is-shake');
       feedback.classList.remove('is-pop');
       feedback.classList.remove('is-jello');
-      feedback.removeEventListener('animationend', data.feedback.animation.reset.render);
     }
   }
 };

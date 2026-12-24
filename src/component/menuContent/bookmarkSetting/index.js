@@ -37,6 +37,7 @@ bookmarkSetting.disable = () => {
   if (state.get.current().bookmark.show) {
     bookmarkSetting.control.general.size.enable();
     bookmarkSetting.control.general.urlShow.enable();
+    bookmarkSetting.control.general.urlName.enable();
     bookmarkSetting.control.general.lineShow.enable();
     bookmarkSetting.control.general.shadowShow.enable();
     bookmarkSetting.control.general.hoverScaleShow.enable();
@@ -54,6 +55,7 @@ bookmarkSetting.disable = () => {
   } else {
     bookmarkSetting.control.general.size.disable();
     bookmarkSetting.control.general.urlShow.disable();
+    bookmarkSetting.control.general.urlName.disable();
     bookmarkSetting.control.general.lineShow.disable();
     bookmarkSetting.control.general.shadowShow.disable();
     bookmarkSetting.control.general.hoverScaleShow.disable();
@@ -126,6 +128,24 @@ bookmarkSetting.general = (parent) => {
     action: () => {
       applyCSSState('bookmark.url.show');
       data.save();
+    }
+  });
+
+  bookmarkSetting.control.general.urlName = new Control_checkbox({
+    object: state.get.current(),
+    id: 'bookmark-url-name',
+    path: 'bookmark.url.name',
+    labelText: message.get('menuContentBookmarkGeneralUrlName'),
+    action: () => {
+
+      groupAndBookmark.render();
+
+      if (bookmarkSetting.edge.general.size && bookmark.tile.current.length > 0) {
+        bookmarkSetting.edge.general.size.update.primary(bookmark.tile.current[0].tile());
+      }
+
+      data.save();
+
     }
   });
 
@@ -215,6 +235,7 @@ bookmarkSetting.general = (parent) => {
 
   bookmarkSetting.control.general.area = node('div', [
     bookmarkSetting.control.general.urlShow.wrap(),
+    bookmarkSetting.control.general.urlName.wrap(),
     bookmarkSetting.control.general.lineShow.wrap(),
     bookmarkSetting.control.general.shadowShow.wrap(),
     bookmarkSetting.control.general.hoverScaleShow.wrap(),

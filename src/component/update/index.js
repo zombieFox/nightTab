@@ -637,6 +637,16 @@ update.mod['7.7.0'] = function(data) {
 
 };
 
+update.mod['7.8.0'] = function(data) {
+
+  data.state.toolbar.hide = false;
+
+  data.state.bookmark.url.name = false;
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object

@@ -327,6 +327,7 @@ export const ToolbarControl = function() {
 
     applyCSSClass('toolbar.location');
     applyCSSState('toolbar.newLine');
+    applyCSSState('toolbar.hide');
 
   };
 

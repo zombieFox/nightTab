@@ -535,6 +535,10 @@ const BookmarkTile = function({
 
       this.element.url.text.textContent = trimString(bookmarkData.link.url).replace(/^https?:\/\//i, '').replace('www.', '').replace(/\/+$/, '');
 
+      if (state.get.current().bookmark.url.name && isValidString(bookmarkData.link.display.name.text)) {
+        this.element.url.text.textContent = trimString(bookmarkData.link.display.name.text);
+      }
+
       this.element.url.text.title = trimString(bookmarkData.link.url);
 
       this.element.url.url.appendChild(this.element.url.text);

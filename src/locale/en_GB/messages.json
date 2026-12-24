@@ -1468,7 +1468,7 @@
     "description": "Helper text for custom search URL."
   },
   "menuContentHeaderSearchEngineCustomUrlHelperPara2": {
-    "message": "{appName} will add the search term entered into the Search box at the end of the above URL.",
+    "message": "{appName} will add the search term to the end of the above URL. To put it somewhere else, use %s in its place.",
     "description": "Helper text for custom search URL."
   },
   "menuContentHeaderSearchEngineCustomQueryNameLabel": {
@@ -1484,7 +1484,7 @@
     "description": "Helper text for custom search name."
   },
   "menuContentHeaderSearchEngineCustomQueryNameHelperPara2": {
-    "message": "This defines the name passed to the search engine when submitting. If not sure leave blank.",
+    "message": "Only needed if the URL does not already end with the search parameter, e.g. \"?q=\". If not sure leave blank.",
     "description": "Helper text for custom search name."
   },
   "menuContentHeaderSearchEngineTextJustifyLabel": {
@@ -1514,6 +1514,10 @@
   "menuContentBookmarkGeneralUrlShow": {
     "message": "Show URL on Bookmark hover",
     "description": "Checkbox for show bookmark url on hover."
+  },
+  "menuContentBookmarkGeneralUrlName": {
+    "message": "Show the name instead of the URL on Bookmark hover",
+    "description": "Checkbox to show the bookmark name on hover."
   },
   "menuContentBookmarkGeneralLineShow": {
     "message": "Show Bookmark line",
@@ -1766,6 +1770,14 @@
   "menuContentToolbarPositionHelper2Para1": {
     "message": "Only available when the Toolbar is positioned in a corner.",
     "description": "Helper text for bookmark group toolbar corner location."
+  },
+  "menuContentToolbarControlsHideLabel": {
+    "message": "Only show the Toolbar on hover",
+    "description": "Checkbox to hide the toolbar until hover."
+  },
+  "menuContentToolbarControlsHideDescription": {
+    "message": "Move the pointer over the place where the Toolbar sits to see it again.",
+    "description": "Description for hiding the toolbar until hover."
   },
   "menuContentToolbarControlsAccent": {
     "message": "Show Accent control",
@@ -2754,6 +2766,10 @@
   "dataFeedbackSuccess": {
     "message": "Success! Restoring {appName} Bookmarks and Settings.",
     "description": "Paragraph for when backup data is valid."
+  },
+  "dataFeedbackFailRestore": {
+    "message": "This backup could not be read. Nothing has been changed.",
+    "description": "Feedback when a backup can not be restored."
   },
   "dataFeedbackFailNotJson": {
     "message": "Not a JSON file. Make sure the selected file came from {appName}.",

@@ -239,11 +239,25 @@ toolbarSetting.controls = (parent) => {
     }
   });
 
+  toolbarSetting.control.controls.hide = new Control_checkbox({
+    object: state.get.current(),
+    id: 'toolbar-hide',
+    path: 'toolbar.hide',
+    labelText: message.get('menuContentToolbarControlsHideLabel'),
+    description: message.get('menuContentToolbarControlsHideDescription'),
+    action: () => {
+      applyCSSState('toolbar.hide');
+      data.save();
+    }
+  });
+
   parent.appendChild(
     node('div', [
       toolbarSetting.control.controls.accent.wrap(),
       toolbarSetting.control.controls.add.wrap(),
-      toolbarSetting.control.controls.edit.wrap()
+      toolbarSetting.control.controls.edit.wrap(),
+      node('hr'),
+      toolbarSetting.control.controls.hide.wrap()
     ])
   );
 

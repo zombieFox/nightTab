@@ -60,7 +60,7 @@ state.default = {
   },
   bookmark: {
     size: 100,
-    url: { show: true },
+    url: { show: true, name: false },
     line: { show: true },
     shadow: { show: true },
     hoverScale: { show: true },
@@ -81,7 +81,7 @@ state.default = {
     edit: false,
     add: false
   },
-  toolbar: { location: 'header', position: 'bottom-right', size: 100, accent: { show: true }, add: { show: true }, edit: { show: true }, newLine: false },
+  toolbar: { location: 'header', position: 'bottom-right', size: 100, hide: false, accent: { show: true }, add: { show: true }, edit: { show: true }, newLine: false },
   theme: {
     color: { range: { primary: { h: 222, s: 14 } }, contrast: { start: 17, end: 83 }, shades: 14 },
     accent: { hsl: { h: 221, s: 100, l: 50 }, rgb: { r: 0, g: 80, b: 255 }, random: { active: false, style: 'any' }, cycle: { active: false, speed: 300, step: 10 } },
