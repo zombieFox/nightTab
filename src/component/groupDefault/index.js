@@ -1,5 +1,6 @@
 export const groupDefault = {
   name: { text: '', show: true },
+  page: '',
   collapse: false,
   toolbar: {
     size: 100,

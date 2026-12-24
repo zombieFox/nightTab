@@ -671,6 +671,20 @@ update.mod['7.9.0'] = function(data) {
 
 };
 
+update.mod['8.0.0'] = function(data) {
+
+  data.state.group.tab = { show: false, active: 0 };
+
+  data.state.toolbar.todo = { show: false };
+
+  data.state.todo = { open: false, item: [] };
+
+  data.bookmark.forEach((item) => { item.page = ''; });
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object

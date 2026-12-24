@@ -3,6 +3,7 @@ import { message } from '../../message';
 import { state } from '../../state';
 import { data } from '../../data';
 import { autoBackup } from '../../autoBackup';
+import { bookmarkImport } from '../../bookmarkImport';
 import { menu } from '../../menu';
 
 import * as form from '../../form';
@@ -25,6 +26,7 @@ dataSetting.control = {
   restore: {},
   backup: {},
   automatic: {},
+  import: {},
   clear: {}
 };
 
@@ -195,6 +197,50 @@ dataSetting.automatic = (parent) => {
       node('hr'),
       form.wrap({ children: [list] }),
       dataSetting.control.automatic.helper.wrap()
+    ])
+  );
+
+};
+
+dataSetting.import = (parent) => {
+
+  const feedback = form.feedback();
+
+  dataSetting.control.import.file = new Control_inputButton({
+    id: 'import-bookmark',
+    type: 'file',
+    buttonHideInput: true,
+    labelText: message.get('menuContentDataImportFile'),
+    inputButtonStyle: ['line'],
+    action: () => {
+
+      const input = dataSetting.control.import.file.input;
+
+      if (input.files.length > 0) {
+        bookmarkImport.file(input.files[0], feedback).catch((error) => { console.error('import failed', error); });
+      }
+
+      // so the same file can be picked again
+      input.value = '';
+
+    }
+  });
+
+  dataSetting.control.import.file.input.accept = '.html,.htm,text/html';
+
+  dataSetting.control.import.helper = new Control_helperText({
+    text: [
+      message.get('menuContentDataImportHelperPara1'),
+      message.get('menuContentDataImportHelperPara2'),
+      message.get('menuContentDataImportHelperPara3')
+    ]
+  });
+
+  parent.appendChild(
+    node('div', [
+      form.wrap({ children: [dataSetting.control.import.file.button] }),
+      feedback,
+      dataSetting.control.import.helper.wrap()
     ])
   );
 

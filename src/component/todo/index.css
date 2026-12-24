@@ -1,0 +1,95 @@
+.todo {
+  background-color: hsl(var(--theme-primary-020));
+  color: hsl(var(--theme-primary-text-020));
+  border-radius: calc(var(--theme-radius) * 0.01em);
+  box-shadow: var(--theme-shadow-bottom-large);
+  padding: 1em;
+  position: fixed;
+  right: 1em;
+  bottom: 1em;
+  width: 20em;
+  max-width: calc(100vw - 2em);
+  max-height: min(30em, calc(100vh - 2em));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  z-index: var(--z-index-toolbar);
+}
+
+.todo.is-todo-left {
+  right: auto;
+  left: 1em;
+}
+
+.todo-heading {
+  margin: 0;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  min-height: 1.5em;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0;
+}
+
+.todo .todo-check {
+  background: none;
+  border: 0.125em solid hsl(var(--theme-primary-text-020));
+  border-radius: 0.25em;
+  width: 1.25em;
+  height: 1.25em;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo .todo-check[aria-checked="true"] {
+  background-color: rgb(var(--theme-accent));
+  border-color: rgb(var(--theme-accent));
+}
+
+.todo-check:focus-visible {
+  outline: 0.125em solid rgb(var(--theme-accent));
+  outline-offset: 0.125em;
+}
+
+.todo-text {
+  flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.todo .todo-input {
+  background-color: hsl(var(--theme-primary-030));
+  color: hsl(var(--theme-primary-text-030));
+  flex-shrink: 0;
+}
+
+.todo .todo-input::placeholder {
+  color: hsl(var(--theme-primary-text-030));
+  opacity: 0.6;
+}
+
+.todo-item.is-done .todo-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.todo-remove {
+  flex-shrink: 0;
+}
+
+.todo [hidden] {
+  display: none;
+}

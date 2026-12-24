@@ -13,51 +13,67 @@ const extensionStorage = () => {
 
 };
 
-let database = null;
+const database = (name) => {
 
-const open = () => {
+  let connection = null;
 
-  if (!database) {
+  const open = () => {
 
-    database = new Promise((resolve, reject) => {
+    if (!connection) {
 
-      const request = window.indexedDB.open(DATABASE, 1);
+      connection = new Promise((resolve, reject) => {
 
-      request.onupgradeneeded = () => { request.result.createObjectStore(TABLE); };
+        const request = window.indexedDB.open(name, 1);
 
-      request.onsuccess = () => { resolve(request.result); };
+        request.onupgradeneeded = () => { request.result.createObjectStore(TABLE); };
 
-      request.onerror = () => { reject(request.error); };
+        request.onsuccess = () => { resolve(request.result); };
+
+        request.onerror = () => { reject(request.error); };
+
+      });
+
+      connection.catch(() => { connection = null; });
+
+    }
+
+    return connection;
+
+  };
+
+  const run = async (mode, action) => {
+
+    const db = await open();
+
+    return new Promise((resolve, reject) => {
+
+      const transaction = db.transaction(TABLE, mode);
+
+      const request = action(transaction.objectStore(TABLE));
+
+      transaction.oncomplete = () => { resolve(request.result); };
+
+      transaction.onerror = () => { reject(transaction.error); };
+
+      transaction.onabort = () => { reject(transaction.error); };
 
     });
 
-    database.catch(() => { database = null; });
+  };
 
-  }
-
-  return database;
-
-};
-
-const run = async (mode, action) => {
-
-  const db = await open();
-
-  return new Promise((resolve, reject) => {
-
-    const transaction = db.transaction(TABLE, mode);
-
-    const request = action(transaction.objectStore(TABLE));
-
-    transaction.oncomplete = () => { resolve(request.result); };
-
-    transaction.onerror = () => { reject(transaction.error); };
-
-    transaction.onabort = () => { reject(transaction.error); };
-
-  });
+  return {
+    get: (key) => run('readonly', (table) => table.get(key)),
+    set: (key, value) => run('readwrite', (table) => table.put(value, key)),
+    remove: (key) => run('readwrite', (table) => table.delete(key)),
+    clear: () => run('readwrite', (table) => table.clear())
+  };
 
 };
+
+const general = database(DATABASE);
+
+// pictures are too large for the extension storage
+export const imageStore = database('nightTabImage');
 
 export const store = {
   get: async (key) => {
@@ -66,7 +82,7 @@ export const store = {
 
     if (storage) { return (await storage.get(key))[key]; }
 
-    return run('readonly', (table) => table.get(key));
+    return general.get(key);
 
   },
   set: async (key, value) => {
@@ -75,7 +91,7 @@ export const store = {
 
     if (storage) { return storage.set({ [key]: value }); }
 
-    return run('readwrite', (table) => table.put(value, key));
+    return general.set(key, value);
 
   },
   remove: async (key) => {
@@ -84,7 +100,7 @@ export const store = {
 
     if (storage) { return storage.remove(key); }
 
-    return run('readwrite', (table) => table.delete(key));
+    return general.remove(key);
 
   }
 };

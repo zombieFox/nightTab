@@ -6,6 +6,7 @@ import { data } from '../data';
 import { bookmark } from '../bookmark';
 import { group } from '../group';
 import { header } from '../header';
+import { todo } from '../todo';
 
 import * as form from '../form';
 
@@ -81,6 +82,15 @@ export const ToolbarControl = function() {
         data.save();
       }
     }),
+    todo: new Button({
+      title: message.get('todoHeading'),
+      text: message.get('todoHeading'),
+      srOnly: true,
+      iconName: 'todo',
+      classList: ['toolbar-item'],
+      style: ['line'],
+      func: () => { todo.toggle(); }
+    }),
     setting: new Button({
       title: message.get('toolbarSetting'),
       text: message.get('toolbarSetting'),
@@ -155,6 +165,16 @@ export const ToolbarControl = function() {
       if (this.element.group.contains(this.control.button.edit.button)) {
         this.element.group.removeChild(this.control.button.edit.button);
       }
+
+    }
+
+    if (state.get.current().toolbar.todo.show) {
+
+      this.element.group.appendChild(this.control.button.todo.button);
+
+    } else {
+
+      this.control.button.todo.button.remove();
 
     }
 
@@ -294,6 +314,7 @@ export const ToolbarControl = function() {
       this.control.button.accent.inputButtonStyle.update(['dot', 'link']);
       this.control.button.edit.style.update(['line', 'link']);
       this.control.button.setting.style.update(['link']);
+      this.control.button.todo.style.update(['line', 'link']);
       this.control.button.add.buttonStyle.update(['link']);
 
     } else {
@@ -303,6 +324,7 @@ export const ToolbarControl = function() {
       this.control.button.accent.inputButtonStyle.update(['dot', 'line']);
       this.control.button.edit.style.update(['line']);
       this.control.button.setting.style.update(['line']);
+      this.control.button.todo.style.update(['line']);
       this.control.button.add.buttonStyle.update(['line']);
 
     }
@@ -319,6 +341,16 @@ export const ToolbarControl = function() {
 
       this.control.button.edit.deactive();
 
+    }
+
+  };
+
+  this.update.todo = () => {
+
+    if (state.get.current().todo.open) {
+      this.control.button.todo.active();
+    } else {
+      this.control.button.todo.deactive();
     }
 
   };

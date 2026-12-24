@@ -7,6 +7,7 @@ import { group } from '../group';
 import { header } from '../header';
 import { bookmarkPreset } from '../bookmarkPreset';
 import { groupAndBookmark } from '../groupAndBookmark';
+import { groupTab } from '../groupTab';
 
 import { BookmarkTile } from '../bookmarkTile';
 import { GroupEmpty } from '../groupEmpty';
@@ -351,6 +352,10 @@ bookmark.add = {
 
     newBookmarkData.position.destination.item = (bookmark.all.length > 0) ? bookmark.all[0].items.length : 0;
 
+    if (groupIndex === false && groupTab.active()) {
+      groupIndex = groupTab.group();
+    }
+
     if (groupIndex || groupIndex === 0) {
       newBookmarkData.position.destination.group = groupIndex;
 
@@ -408,6 +413,8 @@ bookmark.add = {
         newBookmarkData.link.timestamp = new Date().getTime();
 
         bookmark.item.mod.add(newBookmarkData);
+
+        groupTab.select(bookmark.all[newBookmarkData.position.destination.group]);
 
         bookmark.item.mod.propagate(newBookmarkData);
 

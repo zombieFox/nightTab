@@ -82,10 +82,12 @@ state.default = {
     toolbar: { size: 100 },
     startClosed: false,
     oneOpen: false,
+    tab: { show: false, active: 0 },
     edit: false,
     add: false
   },
-  toolbar: { location: 'header', position: 'bottom-right', size: 100, hide: false, accent: { show: true }, add: { show: true }, edit: { show: true }, newLine: false },
+  toolbar: { location: 'header', position: 'bottom-right', size: 100, hide: false, accent: { show: true }, add: { show: true }, edit: { show: true }, todo: { show: false }, newLine: false },
+  todo: { open: false, item: [] },
   theme: {
     color: { range: { primary: { h: 222, s: 14 } }, contrast: { start: 17, end: 83 }, shades: 14 },
     accent: { hsl: { h: 221, s: 100, l: 50 }, rgb: { r: 0, g: 80, b: 255 }, random: { active: false, style: 'any' }, cycle: { active: false, speed: 300, step: 10 } },
@@ -282,6 +284,12 @@ state.set = {
 
       state.current.language = dataToRestore.state.language;
       state.current.autoBackup = dataToRestore.state.autoBackup;
+
+      // a backup without a list does not empty the current one
+      if (!state.current.todo || dataToRestore.state.todo.item.length > 0) {
+        state.current.todo = dataToRestore.state.todo;
+      }
+
       state.current.layout = dataToRestore.state.layout;
       state.current.header = dataToRestore.state.header;
       state.current.bookmark = dataToRestore.state.bookmark;

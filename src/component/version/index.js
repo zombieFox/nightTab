@@ -1,6 +1,6 @@
 export const version = {};
 
-version.number = '7.9.0';
+version.number = '8.0.0';
 
 version.name = 'Nebulous Lobster';
 

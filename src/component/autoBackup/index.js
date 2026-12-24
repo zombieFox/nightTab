@@ -28,14 +28,15 @@ const autoBackup = {};
 // things that change without the setup changing
 const fingerprint = (setup) => {
 
-  const { menu, modal, search, layout, header, bookmark, group, ...rest } = setup.state;
+  const { menu, modal, search, layout, header, bookmark, group, todo, ...rest } = setup.state;
 
   const string = JSON.stringify([
     rest,
     { ...layout, breakpoint: null },
     { ...header, edit: null },
     { ...bookmark, edit: null, add: null },
-    { ...group, edit: null, add: null },
+    { ...group, edit: null, add: null, tab: { ...group.tab, active: null } },
+    { ...todo, open: null },
     setup.bookmark
   ], (key, value) => (key === 'searchMatch' ? undefined : value));
 

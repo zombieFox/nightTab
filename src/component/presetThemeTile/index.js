@@ -167,6 +167,8 @@ export const PresetThemeTile = function ({
 
         themeSetting.control.background.image.url.update();
 
+        themeSetting.control.background.image.local.update();
+
         themeSetting.control.background.image.blur.update();
 
         themeSetting.control.background.image.grayscale.update();

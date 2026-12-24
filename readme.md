@@ -41,6 +41,11 @@ The original nightTab is also available for [Chrome](https://chrome.google.com/w
 - A fixed number of bookmark columns, and bookmark alignment
 - 15 more themes, including soft single colour themes that follow light and dark mode
 - A glass effect for any theme
+- Groups as tabs, with one or more groups on each tab
+- Import for bookmarks exported from Safari, Chrome and other browsers
+- Background images straight from your computer
+- A to-do list for tasks and links to read later
+- Font Awesome 6 icons
 - Automatic backup, with an offer to restore your setup if it goes missing
 - A right-click menu to edit or remove bookmarks and groups
 - Groups that start closed, or stay open one at a time
@@ -69,6 +74,8 @@ With work from:
 | [THEAbhishekjoshi](https://github.com/THEAbhishekjoshi) | Background fade for inactive windows ([#485](https://github.com/zombieFox/nightTab/pull/485)) |
 | [nicode3141](https://github.com/nicode3141) | Theme settings on new bookmarks ([#496](https://github.com/zombieFox/nightTab/pull/496)) |
 | [Pukimaa](https://github.com/Pukimaa) | Lunar theme ([#381](https://github.com/zombieFox/nightTab/pull/381)) |
+
+Bookmark icons are by [Font Awesome](https://fontawesome.com) ([license](src/font/fa/LICENSE.txt)).
 
 These changes were first offered to the original project. Each one keeps its author in this repository's history.
 
@@ -101,6 +108,8 @@ These guides are from the original project and still apply:
 - `npm run build:safari` makes the Safari app in `/dist/safari/`. It needs a Mac with Xcode. Set `TEAM_ID` to sign it with your own certificate.
 
 # Screenshots
+
+![Groups as tabs and the to-do list](asset/screenshot/feature-tabs-todo.jpg)
 
 ## New themes in 7.8.0
 

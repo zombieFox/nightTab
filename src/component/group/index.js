@@ -6,6 +6,7 @@ import { layout } from '../layout';
 import { bookmark } from '../bookmark';
 import { header } from '../header';
 import { groupAndBookmark } from '../groupAndBookmark';
+import { groupTab } from '../groupTab';
 
 import { GroupArea } from '../groupArea';
 import { StagedGroup } from '../stagedGroup';
@@ -33,10 +34,12 @@ group.item = {
   mod: {
     add: (groupData) => {
       bookmark.all.splice(groupData.position.destination, 0, groupData.group);
+      groupTab.select(groupData.group);
     },
     edit: (groupData) => {
       bookmark.all.splice(groupData.position.origin, 1);
       bookmark.all.splice(groupData.position.destination, 0, groupData.group);
+      groupTab.select(groupData.group);
     },
     move: (groupData) => {
       groupData.group = bookmark.all.splice(groupData.position.origin, 1)[0];

@@ -1968,27 +1968,27 @@
     "description": "Heading before the version number."
   },
   "menuContentAppUpdate1": {
-    "message": "Automatic backup keeps recent copies of your setup and offers to bring it back if it goes missing.",
+    "message": "Show Groups as tabs, with one or more Groups on each tab.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate2": {
-    "message": "Right click a Bookmark or Group name to open, edit or remove it.",
+    "message": "Import bookmarks from Safari, Chrome and other browsers.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate3": {
-    "message": "Groups can start closed, or stay open one at a time.",
+    "message": "Add background images from this computer, without an address.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate4": {
-    "message": "The date can be shown as 2026-12-24.",
+    "message": "A To-do list in the Toolbar, for tasks and links to read later.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate5": {
-    "message": "Search also finds Bookmarks in closed Groups.",
+    "message": "More than 400 new icons for Bookmarks.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate6": {
-    "message": "Open all no longer risks losing the first Bookmark of a Group.",
+    "message": "A clear warning when the browser has no room left to save.",
     "description": "Change in this version."
   },
   "menuContentAppContributorsHeading": {
@@ -3078,5 +3078,145 @@
   "menuContentHeaderDateFormatIsoDescription": {
     "message": "ISO format, such as 2026-12-24.",
     "description": "Description for ISO date format."
+  },
+  "menuNavGroupSubNavTabs": {
+    "message": "Tabs",
+    "description": "Label for the settings menu navigation."
+  },
+  "menuNavDataSubNavImport": {
+    "message": "Import",
+    "description": "Label for the settings menu navigation."
+  },
+  "groupTabUnnamed": {
+    "message": "Group",
+    "description": "Tab for a group without a name, followed by a number."
+  },
+  "groupFormPageLabel": {
+    "message": "Tab name",
+    "description": "Text input for the tab of a group."
+  },
+  "groupFormPagePlaceholder": {
+    "message": "Same as the Group name",
+    "description": "Placeholder for the tab of a group."
+  },
+  "groupFormPageHelperPara1": {
+    "message": "Used when Groups are shown as tabs. Groups with the same tab name share a tab.",
+    "description": "Helper text for the tab of a group."
+  },
+  "menuContentGroupTabsShowLabel": {
+    "message": "Show Groups as tabs",
+    "description": "Checkbox for group tabs."
+  },
+  "menuContentGroupTabsShowDescription": {
+    "message": "See one tab at a time instead of a long page.",
+    "description": "Description for group tabs."
+  },
+  "menuContentGroupTabsHelperPara1": {
+    "message": "Each Group gets its own tab. To put several Groups on one tab, edit them and give them the same tab name. Searching looks through every tab.",
+    "description": "Helper text for group tabs."
+  },
+  "menuContentThemeBackgroundImageLocalLabel": {
+    "message": "Add images from this computer",
+    "description": "Button to add images."
+  },
+  "menuContentThemeBackgroundImageLocalRemove": {
+    "message": "Remove image",
+    "description": "Button to remove an image."
+  },
+  "menuContentThemeBackgroundImageLocalFail": {
+    "message": "This browser can not show:",
+    "description": "Shown before the names of files that could not be added."
+  },
+  "menuContentThemeBackgroundImageLocalHelperPara1": {
+    "message": "Images are kept in this browser and included when you export a backup file. With several images, one is picked at random.",
+    "description": "Helper text for images from this computer."
+  },
+  "dataFullHeading": {
+    "message": "Not saved",
+    "description": "Heading when the storage is full."
+  },
+  "dataFullPara1": {
+    "message": "There is no room left for your Bookmarks and Settings. This is usually caused by a large image pasted as text. Remove it, then use Add images from this computer in the Theme Background settings.",
+    "description": "Paragraph when the storage is full."
+  },
+  "dataFullSuccessText": {
+    "message": "Export a backup",
+    "description": "Button when the storage is full."
+  },
+  "dataFullCancelText": {
+    "message": "Close",
+    "description": "Button when the storage is full."
+  },
+  "menuContentDataImportFile": {
+    "message": "Import bookmarks from a browser",
+    "description": "Button to import bookmarks."
+  },
+  "menuContentDataImportHelperPara1": {
+    "message": "First export your bookmarks from the browser as an HTML file.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "menuContentDataImportHelperPara2": {
+    "message": "Safari: File menu, Export, Bookmarks. Chrome, Edge and Brave: open the bookmark manager, then Export bookmarks in its menu.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "menuContentDataImportHelperPara3": {
+    "message": "You can choose which folders to add. Each becomes a Group, and your current Bookmarks stay.",
+    "description": "Helper text for importing bookmarks."
+  },
+  "bookmarkImportHeading": {
+    "message": "Import bookmarks",
+    "description": "Heading for importing bookmarks."
+  },
+  "bookmarkImportPara1": {
+    "message": "Choose the folders to add as Groups.",
+    "description": "Paragraph for importing bookmarks."
+  },
+  "bookmarkImportParaMany": {
+    "message": "Choose the folders to add as Groups. Adding hundreds of Bookmarks can make new tabs open slower.",
+    "description": "Paragraph for importing many bookmarks."
+  },
+  "bookmarkImportSuccessText": {
+    "message": "Import",
+    "description": "Button for importing bookmarks."
+  },
+  "bookmarkImportCancelText": {
+    "message": "Cancel",
+    "description": "Button for importing bookmarks."
+  },
+  "bookmarkImportUnnamed": {
+    "message": "Bookmarks",
+    "description": "Name for bookmarks outside of a folder."
+  },
+  "bookmarkImportFail": {
+    "message": "No bookmarks found. Make sure this is a bookmark file exported by a browser.",
+    "description": "Shown when a file has no bookmarks."
+  },
+  "todoHeading": {
+    "message": "To-do list",
+    "description": "Heading for the to-do list."
+  },
+  "todoAdd": {
+    "message": "Add a task or link",
+    "description": "Placeholder for the to-do list."
+  },
+  "todoRemove": {
+    "message": "Remove",
+    "description": "Button to remove a task."
+  },
+  "todoClear": {
+    "message": "Clear finished",
+    "description": "Button to remove finished tasks."
+  },
+  "todoEmpty": {
+    "message": "Nothing to do.",
+    "description": "Shown when the to-do list is empty."
+  },
+  "menuContentToolbarControlsTodoLabel": {
+    "message": "To-do list",
+    "description": "Checkbox for the to-do list."
+  },
+  "menuContentToolbarControlsTodoDescription": {
+    "message": "Tasks and links to read later. The list stays open until you close it.",
+    "description": "Description for the to-do list."
   }
 }

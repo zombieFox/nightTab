@@ -6,6 +6,7 @@ import { header } from '../../header';
 import { bookmark } from '../../bookmark';
 import { group } from '../../group';
 import { theme } from '../../theme';
+import { localImage } from '../../localImage';
 import { menu } from '../../menu';
 import { layout } from '../../layout';
 import { toolbar } from '../../toolbar';
@@ -26,6 +27,8 @@ import { Alert } from '../../alert';
 import { Link } from '../../link';
 import { ShadeBar } from '../../shadeBar';
 
+import { Control_inputButton } from '../../control/inputButton';
+import { clearChildNode } from '../../../utility/clearChildNode';
 import { Control_helperText } from '../../control/helperText';
 import { Control_radio } from '../../control/radio';
 import { Control_checkbox } from '../../control/checkbox';
@@ -43,6 +46,118 @@ import { applyCSSClass } from '../../../utility/applyCSSClass';
 import { applyCSSState } from '../../../utility/applyCSSState';
 
 const themeSetting = {};
+
+const LocalImageControl = function() {
+
+  const image = () => state.get.current().theme.background.image;
+
+  const list = node('div|class:local-image-list');
+
+  const feedback = form.feedback();
+
+  const save = () => {
+    themeSetting.control.background.image.url.update();
+    this.update();
+    data.save();
+  };
+
+  this.add = new Control_inputButton({
+    id: 'theme-background-image-local',
+    type: 'file',
+    buttonHideInput: true,
+    labelText: message.get('menuContentThemeBackgroundImageLocalLabel'),
+    inputButtonStyle: ['line'],
+    action: async () => {
+
+      const failed = [];
+
+      // the images of a theme make way for your own
+      const url = image().url.split(/\s+/).filter((item) => item !== '' && !item.startsWith('wallpaper/'));
+
+      data.feedback.clear.render(feedback);
+
+      for (const file of [...this.add.input.files]) {
+        try {
+          url.push(await localImage.add(file));
+        } catch (error) {
+          console.error('image not added', error);
+          failed.push(file.name);
+        }
+      }
+
+      this.add.input.value = '';
+
+      image().url = url.join(' ');
+
+      save();
+
+      if (url.length > 0) {
+        theme.background.image.current = url[url.length - 1];
+        theme.background.image.show(theme.background.image.current);
+      }
+
+      if (failed.length > 0) {
+        feedback.appendChild(complexNode({ tag: 'p', text: message.get('menuContentThemeBackgroundImageLocalFail') + ' ' + failed.join(', '), attr: [{ key: 'class', value: 'small muted' }] }));
+      }
+
+    }
+  });
+
+  this.add.input.multiple = true;
+
+  this.add.input.accept = 'image/*';
+
+  this.update = () => {
+
+    clearChildNode(list);
+
+    localImage.list(image().url).forEach((id) => {
+
+      const picture = document.createElement('img');
+
+      picture.alt = '';
+
+      localImage.url(id).then((address) => { if (address) { picture.src = address; } }).catch(() => {});
+
+      const remove = new Button({
+        text: message.get('menuContentThemeBackgroundImageLocalRemove'),
+        title: message.get('menuContentThemeBackgroundImageLocalRemove'),
+        srOnly: true,
+        iconName: 'cross',
+        size: 'small',
+        style: ['line'],
+        func: () => {
+          image().url = image().url.split(/\s+/).filter((item) => item !== '' && item !== id).join(' ');
+          theme.background.image.render();
+          save();
+          localImage.remove(id).catch((error) => { console.error('image not removed', error); });
+        }
+      });
+
+      list.appendChild(node('div|class:local-image-item', [picture, remove.button]));
+
+    });
+
+  };
+
+  this.enable = () => { this.add.input.disabled = false; list.classList.remove('disabled'); };
+
+  this.disable = () => { this.add.input.disabled = true; list.classList.add('disabled'); };
+
+  this.wrap = () => {
+
+    this.update();
+
+    return node('div', [
+      form.wrap({ children: [this.add.button] }),
+      form.wrap({ children: [list] }),
+      feedback,
+      new Control_helperText({ text: [message.get('menuContentThemeBackgroundImageLocalHelperPara1')] }).wrap()
+    ]);
+
+  };
+
+};
 
 themeSetting.control = {
   preset: {},
@@ -104,6 +219,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.gradient.start.disable();
       themeSetting.control.background.gradient.end.disable();
       themeSetting.control.background.image.url.disable();
+      themeSetting.control.background.image.local.disable();
       themeSetting.control.background.image.urlHelper.disable();
       themeSetting.control.background.image.blur.disable();
       themeSetting.control.background.image.grayscale.disable();
@@ -131,6 +247,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.gradient.start.disable();
       themeSetting.control.background.gradient.end.disable();
       themeSetting.control.background.image.url.disable();
+      themeSetting.control.background.image.local.disable();
       themeSetting.control.background.image.urlHelper.disable();
       themeSetting.control.background.image.blur.disable();
       themeSetting.control.background.image.grayscale.disable();
@@ -158,6 +275,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.gradient.start.enable();
       themeSetting.control.background.gradient.end.enable();
       themeSetting.control.background.image.url.disable();
+      themeSetting.control.background.image.local.disable();
       themeSetting.control.background.image.urlHelper.disable();
       themeSetting.control.background.image.blur.disable();
       themeSetting.control.background.image.grayscale.disable();
@@ -185,6 +303,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.gradient.start.disable();
       themeSetting.control.background.gradient.end.disable();
       themeSetting.control.background.image.url.enable();
+      themeSetting.control.background.image.local.enable();
       themeSetting.control.background.image.urlHelper.enable();
       themeSetting.control.background.image.blur.enable();
       themeSetting.control.background.image.grayscale.enable();
@@ -212,6 +331,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.gradient.start.disable();
       themeSetting.control.background.gradient.end.disable();
       themeSetting.control.background.image.url.disable();
+      themeSetting.control.background.image.local.disable();
       themeSetting.control.background.image.urlHelper.disable();
       themeSetting.control.background.image.blur.disable();
       themeSetting.control.background.image.grayscale.disable();
@@ -1384,9 +1504,11 @@ themeSetting.background = (parent) => {
         labelText: message.get('menuContentThemeBackgroundImageUrlLabel'),
         action: () => {
           theme.background.image.render();
+          themeSetting.control.background.image.local.update();
           data.save();
         }
       }),
+      local: new LocalImageControl(),
       urlHelper: new Control_helperText({
         text: [
           message.get('menuContentThemeBackgroundImageUrlHelperPara1'),
@@ -1707,6 +1829,7 @@ themeSetting.background = (parent) => {
 
   const themeBackgroundImageArea = node('div', [
     themeSetting.control.background.image.alert.wrap(),
+    themeSetting.control.background.image.local.wrap(),
     themeSetting.control.background.image.url.wrap(),
     themeSetting.control.background.image.urlHelper.wrap(),
     themeSetting.control.background.image.blur.wrap(),

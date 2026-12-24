@@ -1,6 +1,7 @@
 import { state } from '../state';
 import { bookmark } from '../bookmark';
 import { group } from '../group';
+import { groupTab } from '../groupTab';
 
 const groupAndBookmark = {};
 
@@ -13,6 +14,8 @@ groupAndBookmark.render = () => {
   group.item.render();
 
   bookmark.item.render();
+
+  groupTab.render();
 
   if (state.get.current().search) {
 
@@ -45,7 +48,8 @@ groupAndBookmark.render = () => {
 
 groupAndBookmark.init = () => {
 
-  if (state.get.current().group.startClosed) {
+  // a closed Group on its own tab would only be an extra click
+  if (state.get.current().group.startClosed && !state.get.current().group.tab.show) {
     // only Groups which have a button to open them again
     bookmark.all.forEach((item) => {
       if (item.toolbar.collapse.show) { item.collapse = true; }

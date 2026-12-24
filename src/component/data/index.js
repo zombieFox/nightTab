@@ -6,6 +6,7 @@ import { menu } from '../menu';
 import { version } from '../version';
 import { update } from '../update';
 import { autoBackup } from '../autoBackup';
+import { localImage } from '../localImage';
 import { APP_NAME } from '../../constant';
 
 import { Modal } from '../modal';
@@ -101,7 +102,7 @@ data.import = {
           autoBackup.safety().then(() => {
             data.import.state = choice;
 
-            data.import.apply(dataToImport);
+            return data.import.apply(dataToImport);
           });
         }
 
@@ -116,8 +117,14 @@ data.import = {
 
     importModal.open();
   },
-  apply: (dataToImport) => {
+  apply: async (dataToImport) => {
     let dataToRestore = JSON.parse(dataToImport);
+
+    if (dataToRestore.image) {
+      await localImage.unpack(dataToRestore.image).catch((error) => { console.error('images not restored', error); });
+
+      delete dataToRestore.image;
+    }
 
     if (dataToRestore.version !== version.number) {
       data.backup(dataToRestore);
@@ -230,7 +237,7 @@ data.validate = {
   }
 };
 
-data.export = () => {
+data.export = async () => {
   let timestamp = dateTime();
 
   const leadingZero = (value) => {
@@ -250,7 +257,16 @@ data.export = () => {
 
   const fileName = APP_NAME + ' ' + message.get('dataExportBackup') + ' - ' + timestamp + '.json';
 
-  const dataToExport = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data.load()));
+  const setup = _fullShown ? { [APP_NAME]: true, version: version.number, state: state.get.current(), bookmark: bookmark.all } : data.load();
+
+  const image = await localImage.pack(JSON.stringify(setup)).catch((error) => { console.error('images not exported', error); return {}; });
+
+  const hasImage = Object.keys(image).length > 0;
+
+  // pictures make the file too large for a data address
+  const dataToExport = hasImage ?
+    URL.createObjectURL(new Blob([JSON.stringify({ ...setup, image: image })], { type: 'application/json' })) :
+    'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(setup));
 
   const link = document.createElement('a');
 
@@ -328,12 +344,36 @@ data.restore = (dataToRestore) => {
 // `data.save.flush()` forces an immediate write — call it from import/export
 // paths and any spot that needs the on-disk state before yielding control.
 const _doSave = () => {
-  data.set(APP_NAME, JSON.stringify({
-    [APP_NAME]: true,
-    version: version.number,
-    state: state.get.current(),
-    bookmark: bookmark.all
-  }));
+  try {
+    data.set(APP_NAME, JSON.stringify({
+      [APP_NAME]: true,
+      version: version.number,
+      state: state.get.current(),
+      bookmark: bookmark.all
+    }));
+  } catch (error) {
+    console.error('not saved', error);
+
+    data.full();
+  }
+};
+
+let _fullShown = false;
+
+// the browser gives a setup about 5 MB, a pasted image can fill that
+data.full = () => {
+  if (_fullShown) { return; }
+
+  _fullShown = true;
+
+  new Modal({
+    heading: message.get('dataFullHeading'),
+    content: message.get('dataFullPara1'),
+    successText: message.get('dataFullSuccessText'),
+    cancelText: message.get('dataFullCancelText'),
+    width: 'small',
+    successAction: () => { data.export(); }
+  }).open();
 };
 
 let _saveTimer = null;
@@ -417,7 +457,7 @@ data.load = () => {
 
 data.wipe = {
   all: () => {
-    autoBackup.clear().catch((error) => { console.error('backups not cleared', error); }).then(() => {
+    Promise.all([autoBackup.clear(), localImage.clear()]).catch((error) => { console.error('storage not cleared', error); }).then(() => {
       [APP_NAME, APP_NAME + 'Backup', APP_NAME + 'Damaged'].forEach((key) => { data.remove(key); });
 
       data.reload.render();
@@ -431,7 +471,7 @@ data.wipe = {
     data.set(APP_NAME, JSON.stringify({
       [APP_NAME]: true,
       version: version.number,
-      state: state.get.default(),
+      state: { ...state.get.default(), todo: state.get.current().todo },
       bookmark: bookmark.all
     }));
 

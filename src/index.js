@@ -24,6 +24,8 @@ component.pageLock.init();
 
 component.keyboard.init();
 
+component.todo.init();
+
 component.autoBackup.init();
 
 // component.menu.open();

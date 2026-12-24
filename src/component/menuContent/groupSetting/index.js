@@ -28,6 +28,7 @@ groupSetting.control = {
   alignment: {},
   name: {},
   collapse: {},
+  tabs: {},
   toolbar: {}
 };
 
@@ -95,6 +96,8 @@ groupSetting.disable = () => {
     groupSetting.control.collapse.startClosed.enable();
     groupSetting.control.collapse.oneOpen.enable();
     groupSetting.control.collapse.helper.enable();
+    groupSetting.control.tabs.show.enable();
+    groupSetting.control.tabs.helper.enable();
     groupSetting.control.toolbar.collapse.label.enable();
     groupSetting.control.toolbar.collapse.hide.enable();
     groupSetting.control.toolbar.collapse.show.enable();
@@ -116,6 +119,8 @@ groupSetting.disable = () => {
     groupSetting.control.collapse.startClosed.disable();
     groupSetting.control.collapse.oneOpen.disable();
     groupSetting.control.collapse.helper.disable();
+    groupSetting.control.tabs.show.disable();
+    groupSetting.control.tabs.helper.disable();
     groupSetting.control.toolbar.collapse.label.disable();
     groupSetting.control.toolbar.collapse.hide.disable();
     groupSetting.control.toolbar.collapse.show.disable();
@@ -410,6 +415,36 @@ groupSetting.collapse = (parent) => {
       groupSetting.control.collapse.startClosed.wrap(),
       groupSetting.control.collapse.oneOpen.wrap(),
       groupSetting.control.collapse.helper.wrap()
+    ])
+  );
+
+};
+
+groupSetting.tabs = (parent) => {
+
+  groupSetting.control.tabs = {
+    show: new Control_checkbox({
+      object: state.get.current(),
+      id: 'group-tab-show',
+      path: 'group.tab.show',
+      labelText: message.get('menuContentGroupTabsShowLabel'),
+      description: message.get('menuContentGroupTabsShowDescription'),
+      action: () => {
+        groupAndBookmark.render();
+        groupSetting.edge.name.update();
+        groupSetting.edge.toolbar.update();
+        data.save();
+      }
+    }),
+    helper: new Control_helperText({
+      text: [message.get('menuContentGroupTabsHelperPara1')]
+    })
+  };
+
+  parent.appendChild(
+    node('div', [
+      groupSetting.control.tabs.show.wrap(),
+      groupSetting.control.tabs.helper.wrap()
     ])
   );
 

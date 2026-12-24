@@ -1,4 +1,5 @@
 import { message } from '../message';
+import { localImage } from '../localImage';
 
 import { state } from '../state';
 import { APP_NAME } from '../../constant';
@@ -433,6 +434,27 @@ theme.background.image = {
     theme.background.image.render();
 
   },
+  show: async (current) => {
+
+    const html = document.querySelector('html');
+
+    if (!localImage.is(current)) {
+      html.style.setProperty('--theme-background-image', 'url("' + current + '")');
+      return;
+    }
+
+    const address = await localImage.url(current).catch(() => false);
+
+    // another image can have been chosen by now
+    if (theme.background.image.current !== current) { return; }
+
+    if (address) {
+      html.style.setProperty('--theme-background-image', 'url("' + address + '")');
+    } else {
+      html.style.removeProperty('--theme-background-image');
+    }
+
+  },
   render: () => {
 
     const html = document.querySelector('html');
@@ -448,9 +470,11 @@ theme.background.image = {
 
       theme.background.image.current = allUrls[Math.floor(Math.random() * allUrls.length)];
 
-      html.style.setProperty('--theme-background-image', 'url("' + theme.background.image.current + '")');
+      theme.background.image.show(theme.background.image.current);
 
     } else {
+
+      theme.background.image.current = '';
 
       html.style.removeProperty('--theme-background-image');
 
