@@ -1,0 +1,17 @@
+.auto-backup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+.auto-backup-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5em 1em;
+}
+
+.auto-backup-item p {
+  margin: 0;
+}

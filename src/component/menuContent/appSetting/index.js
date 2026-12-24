@@ -18,9 +18,7 @@ const updates = [
   'menuContentAppUpdate3',
   'menuContentAppUpdate4',
   'menuContentAppUpdate5',
-  'menuContentAppUpdate6',
-  'menuContentAppUpdate7',
-  'menuContentAppUpdate8'
+  'menuContentAppUpdate6'
 ];
 
 const contributors = [

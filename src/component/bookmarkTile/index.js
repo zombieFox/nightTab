@@ -7,6 +7,7 @@ import { group } from '../group';
 import { groupAndBookmark } from '../groupAndBookmark';
 
 import { Button } from '../button';
+import { contextMenu } from '../contextMenu';
 import { Video } from '../video';
 import { Modal } from '../modal';
 import { StagedBookmark } from '../stagedBookmark';
@@ -60,6 +61,84 @@ const BookmarkTile = function({
   };
 
   if (preview) { this.element.bookmark.classList.add('bookmark-preview'); }
+
+  this.action = {
+    edit: () => {
+
+      let newBookmarkData = new StagedBookmark();
+
+      newBookmarkData.link = JSON.parse(JSON.stringify(bookmarkData.link));
+
+      newBookmarkData.position = JSON.parse(JSON.stringify(bookmarkData.position));
+
+      newBookmarkData.type.existing = true;
+
+      const bookmarkForm = new BookmarkForm({ bookmarkData: newBookmarkData });
+
+      const editModal = new Modal({
+        heading: isValidString(newBookmarkData.link.display.name.text) ? `${message.get('bookmarkEditHeadingName')} ${newBookmarkData.link.display.name.text}` : message.get('bookmarkEditHeadingUnnamed'),
+        content: bookmarkForm.form(),
+        successText: message.get('bookmarkEditSuccessText'),
+        cancelText: message.get('bookmarkEditCancelText'),
+        width: (state.get.current().bookmark.style === 'block') ? 60 : 70,
+        maxHeight: true,
+        successAction: () => {
+
+          switch (newBookmarkData.group.destination) {
+            case 'new': {
+              newBookmarkData.position.destination.group = bookmark.all.length;
+
+              const newGroupData = new StagedGroup();
+
+              newGroupData.newGroup({
+                name: newBookmarkData.group.name
+              });
+
+              group.item.mod.add(newGroupData);
+
+              break;
+            }
+          }
+
+          bookmark.item.mod.edit(newBookmarkData);
+
+          bookmark.item.mod.propagate(newBookmarkData);
+
+          groupAndBookmark.render();
+
+          data.save();
+
+        }
+      });
+
+      editModal.open();
+
+      bookmarkForm.tab.update();
+
+    },
+    remove: () => {
+
+      const removeModal = new Modal({
+        heading: isValidString(bookmarkData.link.display.name.text) ? `${message.get('bookmarkRemoveHeadingName')} ${bookmarkData.link.display.name.text}` : message.get('bookmarkRemoveHeadingUnnamed'),
+        content: message.get('bookmarkRemoveContent'),
+        successText: message.get('bookmarkRemoveSuccessText'),
+        cancelText: message.get('bookmarkRemoveCancelText'),
+        width: 'small',
+        successAction: () => {
+
+          bookmark.item.mod.remove(bookmarkData);
+
+          groupAndBookmark.render();
+
+          data.save();
+
+        }
+      });
+
+      removeModal.open();
+
+    }
+  };
 
   this.control = {};
 
@@ -125,59 +204,7 @@ const BookmarkTile = function({
       style: ['link'],
       title: message.get('bookmarkTileControlEdit'),
       classList: ['bookmark-control-button', 'bookmark-control-edit'],
-      func: () => {
-
-        let newBookmarkData = new StagedBookmark();
-
-        newBookmarkData.link = JSON.parse(JSON.stringify(bookmarkData.link));
-
-        newBookmarkData.position = JSON.parse(JSON.stringify(bookmarkData.position));
-
-        newBookmarkData.type.existing = true;
-
-        const bookmarkForm = new BookmarkForm({ bookmarkData: newBookmarkData });
-
-        const editModal = new Modal({
-          heading: isValidString(newBookmarkData.link.display.name.text) ? `${message.get('bookmarkEditHeadingName')} ${newBookmarkData.link.display.name.text}` : message.get('bookmarkEditHeadingUnnamed'),
-          content: bookmarkForm.form(),
-          successText: message.get('bookmarkEditSuccessText'),
-          cancelText: message.get('bookmarkEditCancelText'),
-          width: (state.get.current().bookmark.style === 'block') ? 60 : 70,
-          maxHeight: true,
-          successAction: () => {
-
-            switch (newBookmarkData.group.destination) {
-              case 'new': {
-                newBookmarkData.position.destination.group = bookmark.all.length;
-
-                const newGroupData = new StagedGroup();
-
-                newGroupData.newGroup({
-                  name: newBookmarkData.group.name
-                });
-
-                group.item.mod.add(newGroupData);
-
-                break;
-              }
-            }
-
-            bookmark.item.mod.edit(newBookmarkData);
-
-            bookmark.item.mod.propagate(newBookmarkData);
-
-            groupAndBookmark.render();
-
-            data.save();
-
-          }
-        });
-
-        editModal.open();
-
-        bookmarkForm.tab.update();
-
-      }
+      func: () => { this.action.edit(); }
     }),
     remove: new Button({
       text: message.get('bookmarkTileControlRemove'),
@@ -186,28 +213,7 @@ const BookmarkTile = function({
       style: ['link'],
       title: message.get('bookmarkTileControlRemove'),
       classList: ['bookmark-control-button', 'bookmark-control-remove'],
-      func: () => {
-
-        const removeModal = new Modal({
-          heading: isValidString(bookmarkData.link.display.name.text) ? `${message.get('bookmarkRemoveHeadingName')} ${bookmarkData.link.display.name.text}` : message.get('bookmarkRemoveHeadingUnnamed'),
-          content: message.get('bookmarkRemoveContent'),
-          successText: message.get('bookmarkRemoveSuccessText'),
-          cancelText: message.get('bookmarkRemoveCancelText'),
-          width: 'small',
-          successAction: () => {
-
-            bookmark.item.mod.remove(bookmarkData);
-
-            groupAndBookmark.render();
-
-            data.save();
-
-          }
-        });
-
-        removeModal.open();
-
-      }
+      func: () => { this.action.remove(); }
     })
   };
 
@@ -558,6 +564,30 @@ const BookmarkTile = function({
     }
 
   };
+
+  this.contextMenu = (event) => {
+
+    if (!state.get.current().bookmark.contextMenu) { return; }
+
+    const url = trimString(bookmarkData.link.url || '');
+
+    const menuItem = [
+      { text: message.get('contextMenuBookmarkEdit'), iconName: 'edit', action: this.action.edit },
+      { text: message.get('contextMenuBookmarkRemove'), iconName: 'cross', action: this.action.remove }
+    ];
+
+    if (isValidString(url)) {
+      menuItem.unshift(
+        { text: message.get('contextMenuBookmarkOpen'), iconName: 'openAll', action: () => { window.open(url, '_blank', 'noopener'); } },
+        { text: message.get('contextMenuBookmarkCopy'), iconName: 'bookmark', action: () => { navigator.clipboard.writeText(url); } }
+      );
+    }
+
+    contextMenu.open({ event: event, menuItem: menuItem });
+
+  };
+
+  if (!preview) { this.element.bookmark.addEventListener('contextmenu', this.contextMenu); }
 
   this.tile = () => {
 

@@ -42,6 +42,7 @@ bookmarkSetting.disable = () => {
     bookmarkSetting.control.general.shadowShow.enable();
     bookmarkSetting.control.general.hoverScaleShow.enable();
     bookmarkSetting.control.general.newTab.enable();
+    bookmarkSetting.control.general.contextMenu.enable();
     bookmarkSetting.control.style.enable();
     bookmarkSetting.control.column.fixed.enable();
     bookmarkSetting.control.column.count.enable();
@@ -60,6 +61,7 @@ bookmarkSetting.disable = () => {
     bookmarkSetting.control.general.shadowShow.disable();
     bookmarkSetting.control.general.hoverScaleShow.disable();
     bookmarkSetting.control.general.newTab.disable();
+    bookmarkSetting.control.general.contextMenu.disable();
     bookmarkSetting.control.style.disable();
     bookmarkSetting.control.column.fixed.disable();
     bookmarkSetting.control.column.count.disable();
@@ -183,6 +185,15 @@ bookmarkSetting.general = (parent) => {
     }
   });
 
+  bookmarkSetting.control.general.contextMenu = new Control_checkbox({
+    object: state.get.current(),
+    id: 'bookmark-contextMenu',
+    path: 'bookmark.contextMenu',
+    labelText: message.get('menuContentBookmarkGeneralContextMenuLabel'),
+    description: message.get('menuContentBookmarkGeneralContextMenuDescription'),
+    action: () => { data.save(); }
+  });
+
   bookmarkSetting.control.general.newTab = new Control_checkbox({
     object: state.get.current(),
     id: 'bookmark-newTab',
@@ -240,6 +251,7 @@ bookmarkSetting.general = (parent) => {
     bookmarkSetting.control.general.shadowShow.wrap(),
     bookmarkSetting.control.general.hoverScaleShow.wrap(),
     bookmarkSetting.control.general.newTab.wrap(),
+    bookmarkSetting.control.general.contextMenu.wrap(),
     bookmarkSetting.control.general.size.wrap()
   ]);
 

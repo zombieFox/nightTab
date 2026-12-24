@@ -52,7 +52,8 @@ export const Date = function () {
     day: node('span|class:date-item date-day'),
     dateOfMonth: node('span|class:date-item date-date'),
     month: node('span|class:date-item date-month'),
-    year: node('span|class:date-item date-year')
+    year: node('span|class:date-item date-year'),
+    iso: node('span|class:date-item date-iso')
   };
 
   this.string = {};
@@ -156,6 +157,22 @@ export const Date = function () {
 
   };
 
+  this.string.iso = () => {
+
+    const twoDigits = (value) => String(value).padStart(2, '0');
+
+    return [this.now.getFullYear(), twoDigits(this.now.getMonth() + 1), twoDigits(this.now.getDate())].join('-');
+
+  };
+
+  this.isIso = () => {
+
+    const date = state.get.current().header.date;
+
+    return date.format === 'iso' && date.date.show && date.month.show;
+
+  };
+
   this.string.year = () => {
 
     let value;
@@ -204,6 +221,12 @@ export const Date = function () {
 
           break;
 
+        case 'iso':
+
+          this.element.date.appendChild(this.element.iso);
+
+          break;
+
         case 'month-date':
 
           if (state.get.current().header.date.month.show) {
@@ -230,7 +253,7 @@ export const Date = function () {
 
     }
 
-    if (state.get.current().header.date.year.show) {
+    if (state.get.current().header.date.year.show && !this.isIso()) {
       this.element.date.appendChild(this.element.year);
     }
 
@@ -296,6 +319,10 @@ export const Date = function () {
 
     if (d.month.show) {
       this.element.month.innerHTML = this.string.month();
+    }
+
+    if (this.isIso()) {
+      this.element.iso.textContent = this.string.iso();
     }
 
     if (d.year.show) {

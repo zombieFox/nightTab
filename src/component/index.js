@@ -1,6 +1,7 @@
 import { base } from './base';
 import { body } from './body';
 import { state } from './state';
+import { autoBackup } from './autoBackup';
 import { data } from './data';
 import { version } from './version';
 import { fontawesome } from './fontawesome';
@@ -24,6 +25,7 @@ export const component = {
   base,
   body,
   state,
+  autoBackup,
   data,
   version,
   fontawesome,

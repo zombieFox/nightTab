@@ -12,6 +12,7 @@ import { Button } from '../../button';
 import { Edge } from '../../edge';
 
 import { Control_helperText } from '../../control/helperText';
+import { Control_checkbox } from '../../control/checkbox';
 import { Control_radio } from '../../control/radio';
 import { Control_radioGrid } from '../../control/radioGrid';
 import { Control_slider } from '../../control/slider';
@@ -91,6 +92,9 @@ groupSetting.disable = () => {
     groupSetting.control.toolbar.size.enable();
     groupSetting.control.collapse.show.enable();
     groupSetting.control.collapse.hide.enable();
+    groupSetting.control.collapse.startClosed.enable();
+    groupSetting.control.collapse.oneOpen.enable();
+    groupSetting.control.collapse.helper.enable();
     groupSetting.control.toolbar.collapse.label.enable();
     groupSetting.control.toolbar.collapse.hide.enable();
     groupSetting.control.toolbar.collapse.show.enable();
@@ -109,6 +113,9 @@ groupSetting.disable = () => {
     groupSetting.control.toolbar.size.disable();
     groupSetting.control.collapse.show.disable();
     groupSetting.control.collapse.hide.disable();
+    groupSetting.control.collapse.startClosed.disable();
+    groupSetting.control.collapse.oneOpen.disable();
+    groupSetting.control.collapse.helper.disable();
     groupSetting.control.toolbar.collapse.label.disable();
     groupSetting.control.toolbar.collapse.hide.disable();
     groupSetting.control.toolbar.collapse.show.disable();
@@ -366,6 +373,25 @@ groupSetting.collapse = (parent) => {
         data.save();
 
       }
+    }),
+    startClosed: new Control_checkbox({
+      object: state.get.current(),
+      id: 'group-startClosed',
+      path: 'group.startClosed',
+      labelText: message.get('menuContentGroupCollapseStartClosedLabel'),
+      description: message.get('menuContentGroupCollapseStartClosedDescription'),
+      action: () => { data.save(); }
+    }),
+    oneOpen: new Control_checkbox({
+      object: state.get.current(),
+      id: 'group-oneOpen',
+      path: 'group.oneOpen',
+      labelText: message.get('menuContentGroupCollapseOneOpenLabel'),
+      description: message.get('menuContentGroupCollapseOneOpenDescription'),
+      action: () => { data.save(); }
+    }),
+    helper: new Control_helperText({
+      text: [message.get('menuContentGroupCollapseHelperPara1')]
     })
   };
 
@@ -379,7 +405,11 @@ groupSetting.collapse = (parent) => {
           groupSetting.control.collapse.show.wrap(),
           groupSetting.control.collapse.hide.wrap()
         ]
-      })
+      }),
+      node('hr'),
+      groupSetting.control.collapse.startClosed.wrap(),
+      groupSetting.control.collapse.oneOpen.wrap(),
+      groupSetting.control.collapse.helper.wrap()
     ])
   );
 

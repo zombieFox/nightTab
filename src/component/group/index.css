@@ -140,7 +140,8 @@ html.is-bookmark-column-fixed.is-bookmark-column-single .group-body > .bookmark-
   grid-column: auto;
 }
 
-.is-group-collapse .group-body {
+/* search looks inside closed groups too */
+html:not(.is-search) .is-group-collapse .group-body {
   display: none;
 }
 

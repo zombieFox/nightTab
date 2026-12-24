@@ -12,7 +12,7 @@ menu.navData = [
   { name: 'bookmark', active: false, overscroll: true, sub: ['general', 'style', 'column', 'orientation', 'sort'] },
   { name: 'group', active: false, overscroll: true, sub: ['alignment', 'name', 'collapse', 'toolbar'] },
   { name: 'toolbar', active: false, overscroll: true, sub: ['size', 'location', 'position', 'controls'] },
-  { name: 'data', active: false, overscroll: true, sub: ['restore', 'backup', 'clear'] },
+  { name: 'data', active: false, overscroll: true, sub: ['restore', 'backup', 'automatic', 'clear'] },
   { name: 'language', active: false, overscroll: false },
   { name: 'support', active: false, overscroll: false },
   { name: 'coffee', active: false, overscroll: false },

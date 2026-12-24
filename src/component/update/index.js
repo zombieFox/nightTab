@@ -657,6 +657,20 @@ update.mod['7.8.0'] = function(data) {
 
 };
 
+update.mod['7.9.0'] = function(data) {
+
+  data.state.autoBackup = { active: true };
+
+  data.state.bookmark.contextMenu = true;
+
+  data.state.group.startClosed = false;
+
+  data.state.group.oneOpen = false;
+
+  return data;
+
+};
+
 update.run = (data) => {
 
   // loop over all updates in mod.all object

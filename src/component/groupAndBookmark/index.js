@@ -44,6 +44,14 @@ groupAndBookmark.render = () => {
 };
 
 groupAndBookmark.init = () => {
+
+  if (state.get.current().group.startClosed) {
+    // only Groups which have a button to open them again
+    bookmark.all.forEach((item) => {
+      if (item.toolbar.collapse.show) { item.collapse = true; }
+    });
+  }
+
   groupAndBookmark.render();
 };
 

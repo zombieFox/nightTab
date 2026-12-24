@@ -1968,35 +1968,27 @@
     "description": "Heading before the version number."
   },
   "menuContentAppUpdate1": {
-    "message": "Restoring a backup from a file is more reliable.",
+    "message": "Automatic backup keeps recent copies of your setup and offers to bring it back if it goes missing.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate2": {
-    "message": "Custom search engines work with any search address.",
+    "message": "Right click a Bookmark or Group name to open, edit or remove it.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate3": {
-    "message": "No flash when a new tab opens.",
+    "message": "Groups can start closed, or stay open one at a time.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate4": {
-    "message": "15 new Themes, including soft ones that follow light and dark mode, and a glass effect.",
+    "message": "The date can be shown as 2026-12-24.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate5": {
-    "message": "Choose from 19 languages.",
+    "message": "Search also finds Bookmarks in closed Groups.",
     "description": "Change in this version."
   },
   "menuContentAppUpdate6": {
-    "message": "Background images can change on a timer, or fade while you use another window.",
-    "description": "Change in this version."
-  },
-  "menuContentAppUpdate7": {
-    "message": "The Toolbar can stay hidden until you hover over it.",
-    "description": "Change in this version."
-  },
-  "menuContentAppUpdate8": {
-    "message": "Bookmarks can show their name on hover, and new Bookmarks match your Theme.",
+    "message": "Open all no longer risks losing the first Bookmark of a Group.",
     "description": "Change in this version."
   },
   "menuContentAppContributorsHeading": {
@@ -2946,5 +2938,145 @@
   "controlColorMixerSliderB": {
     "message": "Blue",
     "description": "Label for colour control blue."
+  },
+  "menuNavDataSubNavAutomatic": {
+    "message": "Automatic",
+    "description": "Label for the settings menu navigation."
+  },
+  "dataClearAllContentParaBackup": {
+    "message": "This also deletes the automatic backups.",
+    "description": "Paragraph for clear all data modal."
+  },
+  "autoBackupActiveLabel": {
+    "message": "Back up automatically",
+    "description": "Checkbox for automatic backup."
+  },
+  "autoBackupActiveDescription": {
+    "message": "Keeps a copy for each of the last 7 days you changed something.",
+    "description": "Description for automatic backup."
+  },
+  "autoBackupHelperPara1": {
+    "message": "A copy is also kept before you restore a backup or clear your Settings. If your setup ever goes missing, {appName} offers to bring back the latest copy.",
+    "description": "Helper text for automatic backup."
+  },
+  "autoBackupHelperPara2": {
+    "message": "Copies stay on this computer and are deleted if you remove {appName}. Export a backup file to move to another computer or to be extra safe.",
+    "description": "Helper text for automatic backup."
+  },
+  "autoBackupEmpty": {
+    "message": "No copies yet. The first one is made shortly after {appName} opens.",
+    "description": "Shown when there are no automatic backups."
+  },
+  "autoBackupRestore": {
+    "message": "Restore",
+    "description": "Button to restore an automatic backup."
+  },
+  "autoBackupRestoreFail": {
+    "message": "Could not be read",
+    "description": "Shown when an automatic backup can not be restored."
+  },
+  "autoBackupSafety": {
+    "message": "before a restore or reset",
+    "description": "Shown next to copies made before a restore."
+  },
+  "autoBackupBookmark": {
+    "message": "Bookmark",
+    "description": "One bookmark, after the number 1."
+  },
+  "autoBackupBookmarks": {
+    "message": "Bookmarks",
+    "description": "Several bookmarks, after a number."
+  },
+  "autoBackupOfferHeading": {
+    "message": "Your setup is missing",
+    "description": "Heading for the offer to restore."
+  },
+  "autoBackupOfferPara1": {
+    "message": "The browser no longer has your Bookmarks and Settings, but there is a copy:",
+    "description": "Paragraph for the offer to restore."
+  },
+  "autoBackupOfferPara2": {
+    "message": "Do you want to restore it?",
+    "description": "Paragraph for the offer to restore."
+  },
+  "autoBackupOfferSuccessText": {
+    "message": "Restore",
+    "description": "Button for the offer to restore."
+  },
+  "autoBackupOfferCancelText": {
+    "message": "Start fresh",
+    "description": "Button to not restore."
+  },
+  "contextMenuBookmarkOpen": {
+    "message": "Open in a new tab",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkCopy": {
+    "message": "Copy address",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkEdit": {
+    "message": "Edit Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuBookmarkRemove": {
+    "message": "Remove Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupAdd": {
+    "message": "Add a Bookmark",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupCollapse": {
+    "message": "Close Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupExpand": {
+    "message": "Open Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupEdit": {
+    "message": "Edit Group",
+    "description": "Right click menu."
+  },
+  "contextMenuGroupRemove": {
+    "message": "Remove Group",
+    "description": "Right click menu."
+  },
+  "menuContentGroupCollapseStartClosedLabel": {
+    "message": "Start with Groups closed",
+    "description": "Checkbox for closed groups."
+  },
+  "menuContentGroupCollapseStartClosedDescription": {
+    "message": "Every new tab opens with the Groups closed.",
+    "description": "Description for closed groups."
+  },
+  "menuContentGroupCollapseOneOpenLabel": {
+    "message": "Only keep one Group open",
+    "description": "Checkbox for one open group."
+  },
+  "menuContentGroupCollapseOneOpenDescription": {
+    "message": "Opening a Group closes the others.",
+    "description": "Description for one open group."
+  },
+  "menuContentGroupCollapseHelperPara1": {
+    "message": "These only affect Groups which show the Collapse button.",
+    "description": "Helper text for closed groups."
+  },
+  "menuContentBookmarkGeneralContextMenuLabel": {
+    "message": "Right click menu",
+    "description": "Checkbox for the right click menu."
+  },
+  "menuContentBookmarkGeneralContextMenuDescription": {
+    "message": "Right click a Bookmark or Group name to edit or remove it. Hold Shift for the menu of the browser.",
+    "description": "Description for the right click menu."
+  },
+  "menuContentHeaderDateFormatIso": {
+    "message": "Year-Month-Date",
+    "description": "Radio for ISO date format."
+  },
+  "menuContentHeaderDateFormatIsoDescription": {
+    "message": "ISO format, such as 2026-12-24.",
+    "description": "Description for ISO date format."
   }
 }

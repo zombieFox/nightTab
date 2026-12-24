@@ -59,6 +59,7 @@ state.default = {
     edit: false
   },
   bookmark: {
+    contextMenu: true,
     size: 100,
     url: { show: true, name: false },
     line: { show: true },
@@ -73,11 +74,14 @@ state.default = {
     add: false,
     show: true
   },
+  autoBackup: { active: true },
   group: {
     area: { justify: 'left' },
     order: 'header-body',
     name: { size: 100 },
     toolbar: { size: 100 },
+    startClosed: false,
+    oneOpen: false,
     edit: false,
     add: false
   },
@@ -277,6 +281,7 @@ state.set = {
     setup: (dataToRestore) => {
 
       state.current.language = dataToRestore.state.language;
+      state.current.autoBackup = dataToRestore.state.autoBackup;
       state.current.layout = dataToRestore.state.layout;
       state.current.header = dataToRestore.state.header;
       state.current.bookmark = dataToRestore.state.bookmark;

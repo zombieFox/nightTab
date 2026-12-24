@@ -1428,7 +1428,8 @@ headerSetting.date = (parent) => {
     label: message.get('menuContentHeaderDateFormatLabel'),
     radioGroup: [
       { id: 'header-date-format-date-month', labelText: message.get('menuContentHeaderDateFormatDateMonth'), value: 'date-month' },
-      { id: 'header-date-format-month-date', labelText: message.get('menuContentHeaderDateFormatMonthDate'), value: 'month-date' }
+      { id: 'header-date-format-month-date', labelText: message.get('menuContentHeaderDateFormatMonthDate'), value: 'month-date' },
+      { id: 'header-date-format-iso', labelText: message.get('menuContentHeaderDateFormatIso'), description: message.get('menuContentHeaderDateFormatIsoDescription'), value: 'iso' }
     ],
     groupName: 'header-date-format',
     path: 'header.date.format',

@@ -5,6 +5,7 @@ import { bookmark } from '../bookmark';
 import { menu } from '../menu';
 import { version } from '../version';
 import { update } from '../update';
+import { autoBackup } from '../autoBackup';
 import { APP_NAME } from '../../constant';
 
 import { Modal } from '../modal';
@@ -94,22 +95,14 @@ data.import = {
       width: 'small',
       successAction: () => {
         if (data.import.state.setup.include || data.import.state.theme.include || data.import.state.bookmark.include) {
-          let dataToRestore = JSON.parse(dataToImport);
+          // the choices are reset when this closes
+          const choice = JSON.parse(JSON.stringify(data.import.state));
 
-          if (dataToRestore.version !== version.number) {
-            data.backup(dataToRestore);
+          autoBackup.safety().then(() => {
+            data.import.state = choice;
 
-            dataToRestore = data.update(dataToRestore);
-          }
-
-          data.restore(dataToRestore);
-
-          // Single-shot import: force the write to disk before the reload
-          // tears the page down, so the trailing-edge of the debounce can't
-          // be lost on slow systems.
-          data.save.flush();
-
-          data.reload.render();
+            data.import.apply(dataToImport);
+          });
         }
 
         data.import.reset();
@@ -122,6 +115,24 @@ data.import = {
     menu.close();
 
     importModal.open();
+  },
+  apply: (dataToImport) => {
+    let dataToRestore = JSON.parse(dataToImport);
+
+    if (dataToRestore.version !== version.number) {
+      data.backup(dataToRestore);
+
+      dataToRestore = data.update(dataToRestore);
+    }
+
+    data.restore(dataToRestore);
+
+    // Single-shot import: force the write to disk before the reload
+    // tears the page down, so the trailing-edge of the debounce can't
+    // be lost on slow systems.
+    data.save.flush();
+
+    data.reload.render();
   },
   timer: null,
   start: ({
@@ -377,7 +388,20 @@ if (typeof window !== 'undefined') {
 
 data.load = () => {
   if (data.get(APP_NAME) !== null && data.get(APP_NAME) !== undefined) {
-    let dataToLoad = JSON.parse(data.get(APP_NAME));
+    let dataToLoad;
+
+    try {
+      dataToLoad = JSON.parse(data.get(APP_NAME));
+    } catch (error) {
+      // keep what is left and start as if there was nothing
+      console.error('saved data is damaged', error);
+
+      data.set(APP_NAME + 'Damaged', data.get(APP_NAME));
+
+      data.remove(APP_NAME);
+
+      return false;
+    }
 
     if (dataToLoad.version !== version.number) {
       data.backup(dataToLoad);
@@ -393,11 +417,15 @@ data.load = () => {
 
 data.wipe = {
   all: () => {
-    data.remove(APP_NAME);
+    autoBackup.clear().catch((error) => { console.error('backups not cleared', error); }).then(() => {
+      [APP_NAME, APP_NAME + 'Backup', APP_NAME + 'Damaged'].forEach((key) => { data.remove(key); });
 
-    data.reload.render();
+      data.reload.render();
+    });
   },
-  partial: () => {
+  partial: async () => {
+    await autoBackup.safety();
+
     bookmark.reset();
 
     data.set(APP_NAME, JSON.stringify({
@@ -424,6 +452,7 @@ data.clear = {
         heading: message.get('dataClearAllHeading'),
         content: node('div', [
           node(`p:${message.get('dataClearAllContentPara1')}`),
+          node(`p:${message.get('dataClearAllContentParaBackup')}`),
           node(`p:${message.get('dataClearAllContentPara2')}`)
         ]),
         successText: message.get('dataClearAllSuccessText'),
@@ -531,7 +560,11 @@ data.feedback.animation = {
 };
 
 data.init = () => {
-  data.restore(data.load());
+  const dataToRestore = data.load();
+
+  if (!dataToRestore) { autoBackup.missing(); }
+
+  data.restore(dataToRestore);
 };
 
 export { data };

@@ -41,6 +41,9 @@ The original nightTab is also available for [Chrome](https://chrome.google.com/w
 - A fixed number of bookmark columns, and bookmark alignment
 - 15 more themes, including soft single colour themes that follow light and dark mode
 - A glass effect for any theme
+- Automatic backup, with an offer to restore your setup if it goes missing
+- A right-click menu to edit or remove bookmarks and groups
+- Groups that start closed, or stay open one at a time
 - A language selector with 19 languages, including Slovenian and Simplified Chinese
 - Background images that change on a timer, or fade while you use another window
 - A Toolbar that only shows on hover, and Bookmark names on hover
