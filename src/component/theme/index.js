@@ -411,15 +411,44 @@ theme.background.area = {
 };
 
 theme.background.image = {
+  timer: false,
+  current: '',
+  delay: () => {
+
+    clearInterval(theme.background.image.timer);
+
+    const minutes = state.get.current().theme.background.image.refresh;
+
+    if (minutes > 0) {
+
+      theme.background.image.timer = setInterval(theme.background.image.render, minutes * 1000 * 60);
+
+    }
+
+  },
+  load: () => {
+
+    theme.background.image.delay();
+
+    theme.background.image.render();
+
+  },
   render: () => {
 
     const html = document.querySelector('html');
 
     if (isValidString(state.get.current().theme.background.image.url)) {
 
-      const allUrls = trimString(state.get.current().theme.background.image.url).split(/\s+/).filter((item) => { return item != ''; });
+      let allUrls = trimString(state.get.current().theme.background.image.url).split(/\s+/).filter((item) => { return item != ''; });
 
-      html.style.setProperty('--theme-background-image', 'url("' + allUrls[Math.floor(Math.random() * allUrls.length)] + '")');
+      // do not show the same image twice in a row
+      if (allUrls.length > 1) {
+        allUrls = allUrls.filter((item) => { return item != theme.background.image.current; });
+      }
+
+      theme.background.image.current = allUrls[Math.floor(Math.random() * allUrls.length)];
+
+      html.style.setProperty('--theme-background-image', 'url("' + theme.background.image.current + '")');
 
     } else {
 
@@ -476,7 +505,7 @@ theme.init = () => {
   theme.font.display.load();
   theme.font.ui.load();
   theme.background.area.render();
-  theme.background.image.render();
+  theme.background.image.load();
   theme.background.video.render();
   applyCSSVar([
     'theme.accent.rgb.r',

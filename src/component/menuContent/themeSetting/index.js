@@ -110,6 +110,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.image.scale.disable();
       themeSetting.control.background.image.accent.disable();
       themeSetting.control.background.image.opacity.disable();
+      themeSetting.control.background.image.refresh.disable();
       themeSetting.control.background.image.vignette.opacity.disable();
       themeSetting.control.background.image.vignette.range.disable();
       themeSetting.control.background.video.url.disable();
@@ -135,6 +136,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.image.scale.disable();
       themeSetting.control.background.image.accent.disable();
       themeSetting.control.background.image.opacity.disable();
+      themeSetting.control.background.image.refresh.disable();
       themeSetting.control.background.image.vignette.opacity.disable();
       themeSetting.control.background.image.vignette.range.disable();
       themeSetting.control.background.video.url.disable();
@@ -160,6 +162,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.image.scale.disable();
       themeSetting.control.background.image.accent.disable();
       themeSetting.control.background.image.opacity.disable();
+      themeSetting.control.background.image.refresh.disable();
       themeSetting.control.background.image.vignette.opacity.disable();
       themeSetting.control.background.image.vignette.range.disable();
       themeSetting.control.background.video.url.disable();
@@ -185,6 +188,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.image.scale.enable();
       themeSetting.control.background.image.accent.enable();
       themeSetting.control.background.image.opacity.enable();
+      themeSetting.control.background.image.refresh.enable();
       themeSetting.control.background.image.vignette.opacity.enable();
       themeSetting.control.background.image.vignette.range.enable();
       themeSetting.control.background.video.url.disable();
@@ -210,6 +214,7 @@ themeSetting.disable = () => {
       themeSetting.control.background.image.scale.disable();
       themeSetting.control.background.image.accent.disable();
       themeSetting.control.background.image.opacity.disable();
+      themeSetting.control.background.image.refresh.disable();
       themeSetting.control.background.image.vignette.opacity.disable();
       themeSetting.control.background.image.vignette.range.disable();
       themeSetting.control.background.video.url.enable();
@@ -1441,6 +1446,23 @@ themeSetting.background = (parent) => {
           data.save();
         }
       }),
+      refresh: new Control_sliderSlim({
+        object: state.get.current(),
+        path: 'theme.background.image.refresh',
+        id: 'theme-background-image-refresh',
+        labelText: message.get('menuContentThemeBackgroundImageRefresh'),
+        value: state.get.current().theme.background.image.refresh,
+        defaultValue: state.get.default().theme.background.image.refresh,
+        min: state.get.minMax().theme.background.image.refresh.min,
+        max: state.get.minMax().theme.background.image.refresh.max,
+        action: () => {
+          theme.background.image.delay();
+          data.save();
+        }
+      }),
+      refreshHelper: new Control_helperText({
+        text: [message.get('menuContentThemeBackgroundImageRefreshHelperPara1')]
+      }),
       vignette: {
         opacity: new Control_sliderSlim({
           object: state.get.current(),
@@ -1657,6 +1679,8 @@ themeSetting.background = (parent) => {
     themeSetting.control.background.image.scale.wrap(),
     themeSetting.control.background.image.accent.wrap(),
     themeSetting.control.background.image.opacity.wrap(),
+    themeSetting.control.background.image.refresh.wrap(),
+    themeSetting.control.background.image.refreshHelper.wrap(),
     themeSetting.control.background.image.vignette.opacity.wrap(),
     form.wrap({
       children: [

@@ -60,6 +60,9 @@ export const CustomThemeTile = function({
 
         state.get.current().theme.background = newCustomThemeData.theme.background;
 
+        // fill in anything older themes do not have
+        state.get.current().theme.background.image = { ...state.get.default().theme.background.image, ...state.get.current().theme.background.image };
+
         state.get.current().theme.radius = newCustomThemeData.theme.radius;
 
         state.get.current().theme.shadow = newCustomThemeData.theme.shadow;
@@ -86,7 +89,7 @@ export const CustomThemeTile = function({
 
         theme.font.ui.load();
 
-        theme.background.image.render();
+        theme.background.image.load();
 
         theme.background.video.clear();
 
@@ -177,6 +180,8 @@ export const CustomThemeTile = function({
         themeSetting.control.background.image.accent.update();
 
         themeSetting.control.background.image.opacity.update();
+
+        themeSetting.control.background.image.refresh.update();
 
         themeSetting.control.background.image.vignette.opacity.update();
 

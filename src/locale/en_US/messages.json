@@ -695,6 +695,14 @@
     "message": "Opacity",
     "description": "Range background image opacity."
   },
+  "menuContentThemeBackgroundImageRefresh": {
+    "message": "Change",
+    "description": "Range background image refresh."
+  },
+  "menuContentThemeBackgroundImageRefreshHelperPara1": {
+    "message": "Shows a different image from the list above after this many minutes. 0 turns this off.",
+    "description": "Helper text for background image refresh."
+  },
   "menuContentThemeBackgroundImageVignetteOpacity": {
     "message": "Vignette",
     "description": "Range for image vignette opacity."
