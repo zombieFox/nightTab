@@ -1,3 +1,5 @@
+import { message } from '../message';
+
 import { state } from '../state';
 import { APP_NAME } from '../../constant';
 import { toolbar } from '../toolbar';
@@ -62,6 +64,13 @@ theme.font.display = {
     } else {
 
       html.style.removeProperty('--theme-font-display-name');
+
+      // the default font has no letters for these languages
+      if (['ru', 'uk', 'vi'].includes(message.language.current())) {
+        WebFont.load({
+          google: { families: ['Oswald:400,600,700'] }
+        });
+      }
 
     }
 

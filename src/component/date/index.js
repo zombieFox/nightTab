@@ -19,9 +19,13 @@ export const Date = function () {
   // Cached Intl.DateTimeFormat instances — created once, reused per tick.
   // Locale: undefined => runtime default (matches moment's default behaviour
   // which used English; users can change OS locale to localise weekdays/months).
+  const selected = state.get.current().language;
+
+  const locale = (selected && selected !== 'system') ? selected.replace('_', '-') : undefined;
+
   this.fmt = {
-    weekdayLong: new Intl.DateTimeFormat(undefined, { weekday: 'long' }),
-    monthLong: new Intl.DateTimeFormat(undefined, { month: 'long' })
+    weekdayLong: new Intl.DateTimeFormat(locale, { weekday: 'long' }),
+    monthLong: new Intl.DateTimeFormat(locale, { month: 'long' })
   };
 
   // Cached signature of the visible date-config slice. Set by update();

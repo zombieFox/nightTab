@@ -1,175 +1,112 @@
 import { APP_NAME } from '../../constant';
 
-import { browserDetect } from '../browserDetect';
+import { state } from '../state';
 
-// import { default as bn } from '../../locale/bn/messages.json';
-// import { default as de } from '../../locale/de/messages.json';
 import { default as en_GB } from '../../locale/en_GB/messages.json';
-// import { default as en_US } from '../../locale/en_US/messages.json';
-// import { default as es } from '../../locale/es/messages.json';
-// import { default as fil } from '../../locale/fil/messages.json';
-// import { default as fr } from '../../locale/fr/messages.json';
-// import { default as gu } from '../../locale/gu/messages.json';
-// import { default as hi } from '../../locale/hi/messages.json';
-// import { default as id } from '../../locale/id/messages.json';
-// import { default as it } from '../../locale/it/messages.json';
-// import { default as ja } from '../../locale/ja/messages.json';
-// import { default as ms } from '../../locale/ms/messages.json';
-// import { default as pt } from '../../locale/pt/messages.json';
-// import { default as ru } from '../../locale/ru/messages.json';
-// import { default as uk } from '../../locale/uk/messages.json';
-// import { default as vi } from '../../locale/vi/messages.json';
 
 const message = {};
 
 message.language = {
-  // pack: { bn, de, en_GB, en_US, es, fil, fr, gu, hi, id, it, ja, ms, pt, ru, uk, vi }
-  pack: { en_GB }
+  // English is always available, other languages are only loaded when used
+  pack: { en_GB: Object.fromEntries(Object.entries(en_GB).map(([key, value]) => [key, value.message])) }
 };
 
-// message.language.list = () => {
-//
-//   const list = [
-//     { code: 'bn', name: 'বাংলা' }, // Bengali
-//     { code: 'de', name: 'Deutsch' }, // German
-//     { code: 'en_GB', name: 'English' }, // English GB
-//     { code: 'en_US', name: 'English' }, // English USA
-//     { code: 'es', name: 'Español' }, // Spanish
-//     { code: 'fil', name: 'Filipino' }, // Filipino
-//     { code: 'fr', name: 'Français' }, // French
-//     { code: 'gu', name: 'ગુજરાતી' }, // Gujarati
-//     { code: 'hi', name: 'हिंदी' }, // Hindi
-//     { code: 'id', name: 'Indonesia' }, // Indonesian
-//     { code: 'it', name: 'Italiano' }, // Italian
-//     { code: 'ja', name: '日本語' }, // Japanese
-//     { code: 'ms', name: 'Melayu' }, // Malay
-//     { code: 'pt', name: 'Português' }, // Portuguese
-//     { code: 'ru', name: 'Pусский' }, // Russian
-//     { code: 'uk', name: 'український' }, // Ukrainian
-//     { code: 'vi', name: 'англійська' } // Vietnamese
-//   ];
-//
-//   list.forEach((item) => {
-//
-//     if (item.code.indexOf('_') > -1) {
-//       item.name = `${item.name} — ${(item.code.substring(0, item.code.indexOf('_'))).toUpperCase()} (${item.code.substring(item.code.indexOf('_') + 1, item.code.length)})`;
-//     } else {
-//       item.name = `${item.name} — ${(item.code).toUpperCase()}`;
-//     }
-//
-//   });
-//
-//   list.unshift({ name: '—', disabled: true });
-//
-//   list.unshift({ code: 'system', name: message.get('menuContentLanguageSystem') });
-//
-//   return list;
-//
-// };
+message.language.list = () => [
+  { code: 'system', name: message.get('menuContentLanguageSystem') },
+  { code: 'en_GB', name: 'English (GB)' },
+  { code: 'en_US', name: 'English (US)' },
+  { code: 'id', name: 'Bahasa Indonesia' },
+  { code: 'ms', name: 'Bahasa Melayu' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'es', name: 'Español' },
+  { code: 'fil', name: 'Filipino' },
+  { code: 'fr', name: 'Français' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
+  { code: 'sl', name: 'Slovenščina' },
+  { code: 'vi', name: 'Tiếng Việt' },
+  { code: 'ru', name: 'Русский' },
+  { code: 'uk', name: 'Українська' },
+  { code: 'hi', name: 'हिन्दी' },
+  { code: 'bn', name: 'বাংলা' },
+  { code: 'gu', name: 'ગુજરાતી' },
+  { code: 'zh_CN', name: '简体中文' },
+  { code: 'ja', name: '日本語' }
+];
 
-// message.language.name = () => message.language.list().map(item => item.name);
+message.language.name = () => message.language.list().map((item) => item.name);
 
-// message.language.code = () => message.language.list().map(item => item.code);
+message.language.code = () => message.language.list().map((item) => item.code);
 
-message.get = (stringId) => {
+message.language.supported = ['en_GB', 'en_US', 'id', 'ms', 'de', 'es', 'fil', 'fr', 'it', 'pt', 'sl', 'vi', 'ru', 'uk', 'hi', 'bn', 'gu', 'zh_CN', 'ja'];
 
-  let string;
+// find the best match for the browser language
+message.language.system = () => {
 
-  if (browserDetect().chrome && typeof chrome != 'undefined') {
-    // if browser is chrome
+  const wanted = (navigator.languages && navigator.languages.length > 0) ? navigator.languages : [navigator.language || 'en'];
 
-    if ('i18n' in chrome) {
-      // if installed as extension
+  for (const item of wanted) {
 
-      string = chrome.i18n.getMessage(stringId);
+    const tag = item.replace(/-/g, '_');
 
-    } else {
+    const base = tag.split('_')[0].toLowerCase();
 
-      string = message.language.pack.en_GB[stringId].message;
+    if (tag === 'en_US') { return 'en_US'; }
 
-    }
+    if (base === 'en') { return 'en_GB'; }
 
-  } else if (browserDetect().firefox && typeof browser != 'undefined') {
-    // if browser is firefox
+    if (base === 'zh' && !/hant|tw|hk|mo/i.test(tag)) { return 'zh_CN'; }
 
-    if ('i18n' in browser) {
-      // if installed as addon
-
-      string = browser.i18n.getMessage(stringId);
-
-    } else {
-
-      string = message.language.pack.en_GB[stringId].message;
-
-    }
-
-  } else {
-
-    string = message.language.pack.en_GB[stringId].message;
+    if (message.language.supported.includes(base)) { return base; }
 
   }
 
-  // switch (state.get.current().language) {
-  //
-  //   // use system language
-  //   case 'system':
-  //
-  //     if (browserDetect().chrome && typeof chrome != 'undefined') {
-  //       // if browser is chrome
-  //
-  //       if ('i18n' in chrome) {
-  //         // if installed as extension
-  //
-  //         string = chrome.i18n.getMessage(stringId);
-  //
-  //       } else {
-  //
-  //         string = message.language.pack.en_GB[stringId].message;
-  //
-  //       }
-  //
-  //     } else if (browserDetect().firefox && typeof browser != 'undefined') {
-  //       // if browser is firefox
-  //
-  //       if ('i18n' in browser) {
-  //         // if installed as addon
-  //
-  //         string = browser.i18n.getMessage(stringId);
-  //
-  //       } else {
-  //
-  //         string = message.language.pack.en_GB[stringId].message;
-  //
-  //       }
-  //
-  //     } else {
-  //
-  //       string = message.language.pack.en_GB[stringId].message;
-  //
-  //     }
-  //
-  //     break;
-  //
-  //     // use manually selected language
-  //   default:
-  //
-  //     if (stringId in message.language.pack[state.get.current().language]) {
-  //
-  //       // string found in chosen language
-  //       string = message.language.pack[state.get.current().language][stringId].message;
-  //
-  //     } else {
-  //
-  //       // or use default language
-  //       string = message.language.pack.en_GB[stringId].message;
-  //
-  //     }
-  //
-  //     break;
-  //
-  // }
+  return 'en_GB';
 
-  if (string && string.indexOf('{appName}') > -1) {
+};
+
+message.language.current = () => {
+
+  const selected = state.get.current().language;
+
+  return message.language.supported.includes(selected) ? selected : message.language.system();
+
+};
+
+message.language.load = (code) => {
+
+  if (!(code in message.language.pack)) {
+
+    message.language.pack[code] = {};
+
+    try {
+
+      // the file ships with nightTab and is needed before anything can be drawn
+      const request = new XMLHttpRequest();
+
+      request.open('GET', 'language/' + code + '.json', false);
+
+      request.send();
+
+      message.language.pack[code] = JSON.parse(request.responseText);
+
+    } catch (error) {
+
+      console.error('language not loaded', code, error);
+
+    }
+
+  }
+
+  return message.language.pack[code];
+
+};
+
+message.get = (stringId) => {
+
+  let string = message.language.load(message.language.current())[stringId] || message.language.pack.en_GB[stringId] || '';
+
+  if (string.indexOf('{appName}') > -1) {
 
     string = string.replaceAll('{appName}', APP_NAME);
 

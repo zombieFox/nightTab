@@ -1,11 +1,14 @@
 import { message } from '../../message';
 
 import { state } from '../../state';
+import { data } from '../../data';
 
 import { APP_NAME } from '../../../constant';
 
 import { Alert } from '../../alert';
 import { Link } from '../../link';
+
+import { Control_select } from '../../control/select';
 
 
 import { node } from '../../../utility/node';
@@ -20,34 +23,27 @@ languageSetting.language = (parent) => {
 
   const selectedLanguageIndex = () => {
 
-    let index = 0;
-
-    index = message.language.code().indexOf(state.get.current().language);
-
-    return index;
+    return Math.max(0, message.language.code().indexOf(state.get.current().language));
 
   };
 
-  // languageSetting.control.language.selected = new Control_select({
-  //   path: 'language.selected',
-  //   id: 'language-selected',
-  //   labelText: message.get('menuContentLanguageSelect'),
-  //   srOnly: true,
-  //   option: message.language.list(),
-  //   selected: selectedLanguageIndex(),
-  //   action: () => {
-  //
-  //     state.get.current().language = message.language.code()[languageSetting.control.language.selected.selected()];
-  //     data.save();
-  //     toolbar.bar.render();
-  //     header.item.clear();
-  //     header.item.render();
-  //     groupAndBookmark.render();
-  //     menu.close();
-  //     menu.open();
-  //
-  //   }
-  // });
+  languageSetting.control.language.selected = new Control_select({
+    path: 'language.selected',
+    id: 'language-selected',
+    labelText: message.get('menuContentLanguageSelect'),
+    srOnly: true,
+    option: message.language.name(),
+    selected: selectedLanguageIndex(),
+    action: () => {
+
+      state.get.current().language = message.language.code()[languageSetting.control.language.selected.selected()];
+
+      data.save.flush();
+
+      data.reload.render();
+
+    }
+  });
 
   languageSetting.control.link = new Link({
     text: message.get('menuContentLanguageAlertLink'),
@@ -65,7 +61,7 @@ languageSetting.language = (parent) => {
 
   parent.appendChild(
     node('div', [
-      // languageSetting.control.language.selected.wrap(),
+      languageSetting.control.language.selected.wrap(),
       languageSetting.control.alert.wrap()
     ])
   );

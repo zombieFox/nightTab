@@ -61,6 +61,13 @@ module.exports = {
         from: './src/locale',
         to: './_locales'
       }, {
+        // small copies of the translations, loaded only when that language is used
+        from: './src/locale/*/messages.json',
+        to: ({ absoluteFilename }) => 'language/' + path.basename(path.dirname(absoluteFilename)) + '.json',
+        transform: (content) => JSON.stringify(Object.fromEntries(
+          Object.entries(JSON.parse(content)).map(([key, value]) => [key, value.message])
+        ))
+      }, {
         from: './src/initialBackground.js',
         to: './initialBackground.js'
       }]
