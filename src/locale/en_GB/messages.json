@@ -1943,6 +1943,10 @@
     "message": "Buy me a coffee",
     "description": "Link to buy me a coffee to support the project."
   },
+  "menuContentAppCredit": {
+    "message": "Created by zombieFox. This independent version is maintained by samrth012.",
+    "description": "Credit for the original project."
+  },
   "menuContentAppPara1": {
     "message": "Share your setup with the community.",
     "description": "Paragraph on where to share with the community."

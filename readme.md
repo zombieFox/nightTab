@@ -1,31 +1,80 @@
-# [![nightTab](asset/banner/banner-1400-560.png)](https://zombiefox.github.io/nightTab/)
+# [![nightTab](asset/banner/banner-1400-560.png)](https://github.com/samrth012/nightTab/releases/latest)
 
 A neutral new tab page accented with a chosen colour. Customise the layout, style, background and bookmarks in nightTab -- a custom start page.
 
-| [See the demo in action](https://zombiefox.github.io/nightTab/) | [Install nightTab Extension](https://chrome.google.com/webstore/detail/nighttab/hdpcadigjkbcpnlcpbcohpafiaefanki) | [Install nightTab Add On](https://addons.mozilla.org/en-GB/firefox/addon/nighttab/) | [Buy me a coffee](https://www.buymeacoffee.com/zombieFox/) | [Join the community](https://www.reddit.com/r/nighttab/) |
-|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
-| [<img src="./src/icon/icon-48.png" width="48px" height="48px">](https://zombiefox.github.io/nightTab/) | [![Chrome](asset/logo/chrome-48.png)](https://chrome.google.com/webstore/detail/nighttab/hdpcadigjkbcpnlcpbcohpafiaefanki) | [![Firefox](asset/logo/firefox-48.png)](https://addons.mozilla.org/en-GB/firefox/addon/nighttab/) | [![coffee](asset/logo/bymeacoffee-48.png)](https://www.buymeacoffee.com/zombieFox/) | [![Reddit](asset/logo/reddit-48.png)](https://www.reddit.com/r/nighttab/) |
+> **nightTab was created by [zombieFox](https://github.com/zombieFox).** The design, the idea and most of the code are theirs. This is an independent continuation by [samrth012](https://github.com/samrth012) that brings nightTab to Safari and adds fixes and features. It is not the official version and is not run or endorsed by zombieFox.
+>
+> Original project: [zombieFox/nightTab](https://github.com/zombieFox/nightTab) · [Buy zombieFox a coffee](https://www.buymeacoffee.com/zombieFox/)
 
-| [Install nightTab for Safari](https://github.com/samrth012/nightTab/releases/latest) |
-|:-------------:|
-| [![Safari](asset/logo/safari-48.png)](https://github.com/samrth012/nightTab/releases/latest)
+# Install
 
----
+| Safari | Chrome, Edge, Brave |
+|:-------------:|:-------------:|
+| [![Safari](asset/logo/safari-48.png)](https://github.com/samrth012/nightTab/releases/latest) | [![Chrome](asset/logo/chrome-48.png)](https://github.com/samrth012/nightTab/releases/latest) |
+| [Download the .dmg](https://github.com/samrth012/nightTab/releases/latest) | [Download the .zip](https://github.com/samrth012/nightTab/releases/latest) |
 
-## macOS / Safari
+If you already use nightTab, export a backup first: Settings → Data.
 
-This is a performance-improved build of [samrth012's Safari port](https://github.com/samrth012/nightTab) of [nightTab by zombieFox](https://github.com/zombieFox/nightTab). The changes compared to samrth012's build are small and low-risk:
+## Safari
 
-- **Dropped moment.js** — replaced with native `Date` and `Intl.DateTimeFormat` (~−250 KB from the bundle)
-- **Clock and date no longer rebuild the DOM every second** — only rebuild when the display settings actually change
-- **Single shared timer** — one interval drives both clock and date, pauses when the tab is hidden
-- **Debounced settings saves** — `localStorage` writes are throttled to ~500 ms instead of every keypress
-- **Cross-browser API shim** — uses `browser.tabs` when available, falls back to `chrome.tabs`
-- **WOFF2-only fonts** — dropped redundant TTF and WOFF files (~−680 KB from the bundle)
+Needs macOS 12 or later.
 
----
+1. Open the `.dmg` and drag nightTab into Applications.
+2. Open nightTab once, then turn it on in Safari → Settings → Extensions.
+3. In Safari → Settings → General, set new tabs to open with nightTab.
 
-# Support
+The app is not notarized by Apple, so macOS may block it the first time. If it does, go to System Settings → Privacy & Security and choose Open Anyway.
+
+## Chrome, Edge, Brave
+
+1. Unzip the download into a folder you will keep.
+2. Open `chrome://extensions` and turn on Developer mode.
+3. Choose Load unpacked and pick that folder.
+
+This installs separately from the original nightTab, so your settings do not carry over by themselves. Export them from the original and restore them here.
+
+The original nightTab is also available for [Chrome](https://chrome.google.com/webstore/detail/nighttab/hdpcadigjkbcpnlcpbcohpafiaefanki) and [Firefox](https://addons.mozilla.org/firefox/addon/nighttab/).
+
+# What this version adds
+
+- A Safari app for Apple Silicon and Intel Macs
+- A fixed number of bookmark columns, and bookmark alignment
+- 13 more themes, including soft single colour themes that follow light and dark mode
+- A language selector with 19 languages, including Slovenian and Simplified Chinese
+- Background images that change on a timer, or fade while you use another window
+- A Toolbar that only shows on hover, and Bookmark names on hover
+- Custom search engines that work with any search address
+- More reliable backups and saving, and no flash when a new tab opens
+
+# Credits
+
+- **[zombieFox](https://github.com/zombieFox)** created nightTab and wrote most of the code.
+- **[samrth012](https://github.com/samrth012)** made the Safari version and maintains this one.
+
+With work from:
+
+| Who | What |
+|---|---|
+| [sa1ntsinner](https://github.com/sa1ntsinner) | Performance improvements and saving fixes |
+| [Nikitamce](https://github.com/Nikitamce) | Language selector, Russian translation and fonts ([#498](https://github.com/zombieFox/nightTab/pull/498)) |
+| [z3n4j](https://github.com/z3n4j) | Slovenian translation ([#502](https://github.com/zombieFox/nightTab/pull/502)) |
+| [bonelike04](https://github.com/bonelike04) | Vietnamese translation ([#495](https://github.com/zombieFox/nightTab/pull/495)) |
+| [palacios22c](https://github.com/palacios22c) | Spanish translation ([#473](https://github.com/zombieFox/nightTab/pull/473)) |
+| [ystyle](https://github.com/ystyle) | Simplified Chinese translation ([#404](https://github.com/zombieFox/nightTab/pull/404)) |
+| [daiyam](https://github.com/daiyam) | Changing background images and a hover fix ([#416](https://github.com/zombieFox/nightTab/pull/416), [#413](https://github.com/zombieFox/nightTab/pull/413)) |
+| [THEAbhishekjoshi](https://github.com/THEAbhishekjoshi) | Background fade for inactive windows ([#485](https://github.com/zombieFox/nightTab/pull/485)) |
+| [nicode3141](https://github.com/nicode3141) | Theme settings on new bookmarks ([#496](https://github.com/zombieFox/nightTab/pull/496)) |
+| [Pukimaa](https://github.com/Pukimaa) | Lunar theme ([#381](https://github.com/zombieFox/nightTab/pull/381)) |
+
+These changes were first offered to the original project. Each one keeps its author in this repository's history.
+
+# License
+
+nightTab is free software under the [GNU General Public License v3](license), and so is this version. You can use, change and share it under the same license.
+
+# Help
+
+These guides are from the original project and still apply:
 
 - [Project goals](https://github.com/zombieFox/nightTab/wiki/Project-goals)
 - [Applying bookmark settings to all](https://github.com/zombieFox/nightTab/wiki/Applying-bookmark-settings-to-all)
@@ -42,19 +91,10 @@ This is a performance-improved build of [samrth012's Safari port](https://github
 
 # Development
 
-When developing use:
-- `npm start`
-
-A development server will automatically open the project in your browser. Normally here: `http://localhost:8080`.
-
-
-To build the project use:
-- `npm run build`
-
-A web ready folder will be created in `/dist/web/`.
-A browser addon/extension ready zip will be created in `/dist/extension/`.
-
-For the macOS/Safari build, see the [Building locally](#building-locally-macos) section above.
+- `npm install` gets everything needed
+- `npm start` runs a development server, normally at `http://localhost:8080`
+- `npm run build` makes a web ready folder in `/dist/web/` and an extension zip in `/dist/extension/`
+- `npm run build:safari` makes the Safari app in `/dist/safari/`. It needs a Mac with Xcode. Set `TEAM_ID` to sign it with your own certificate.
 
 # Screenshots
 

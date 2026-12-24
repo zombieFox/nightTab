@@ -47,7 +47,7 @@ languageSetting.language = (parent) => {
 
   languageSetting.control.link = new Link({
     text: message.get('menuContentLanguageAlertLink'),
-    href: `https://github.com/zombieFox/${APP_NAME}`,
+    href: `https://github.com/samrth012/${APP_NAME}`,
     openNew: true
   });
 

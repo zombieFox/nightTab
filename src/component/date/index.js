@@ -23,9 +23,14 @@ export const Date = function () {
 
   const locale = (selected && selected !== 'system') ? selected.replace('_', '-') : undefined;
 
+  // cutting a name to 3 letters does not work in every language
+  const short = (locale && !locale.startsWith('en')) ? 'short' : false;
+
   this.fmt = {
     weekdayLong: new Intl.DateTimeFormat(locale, { weekday: 'long' }),
-    monthLong: new Intl.DateTimeFormat(locale, { month: 'long' })
+    monthLong: new Intl.DateTimeFormat(locale, { month: 'long' }),
+    weekdayShort: short && new Intl.DateTimeFormat(locale, { weekday: short }),
+    monthShort: short && new Intl.DateTimeFormat(locale, { month: short })
   };
 
   // Cached signature of the visible date-config slice. Set by update();
@@ -63,7 +68,7 @@ export const Date = function () {
         value = this.fmt.weekdayLong.format(this.now);
 
         if (state.get.current().header.date.day.length == 'short') {
-          value = value.substring(0, 3);
+          value = this.fmt.weekdayShort ? this.fmt.weekdayShort.format(this.now) : value.substring(0, 3);
         }
 
         break;
@@ -130,7 +135,7 @@ export const Date = function () {
 
         value = this.fmt.monthLong.format(this.now);
         if (state.get.current().header.date.month.length == 'short') {
-          value = value.substring(0, 3);
+          value = this.fmt.monthShort ? this.fmt.monthShort.format(this.now) : value.substring(0, 3);
         }
 
         break;

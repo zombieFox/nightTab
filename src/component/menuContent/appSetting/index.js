@@ -35,11 +35,21 @@ appSetting.app = (parent) => {
     openNew: true
   });
 
+  appSetting.app.credit = node('p', [
+    node(`span:${message.get('menuContentAppCredit')}&nbsp;`),
+    new Link({
+      text: `samrth012/${APP_NAME}`,
+      href: `https://github.com/samrth012/${APP_NAME}`,
+      openNew: true
+    }).link()
+  ]);
+
   const splash = new Splash();
 
   parent.appendChild(
     node('div', [
       splash.splash(),
+      appSetting.app.credit,
       node('hr'),
       form.wrap({
         children: [
