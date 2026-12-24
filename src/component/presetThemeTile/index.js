@@ -173,6 +173,8 @@ export const PresetThemeTile = function ({
 
         themeSetting.control.background.image.opacity.update();
 
+        themeSetting.control.background.image.inactiveOpacity.update();
+
         themeSetting.control.background.image.refresh.update();
 
         themeSetting.control.background.image.vignette.opacity.update();

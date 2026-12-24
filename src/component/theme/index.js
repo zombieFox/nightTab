@@ -459,6 +459,23 @@ theme.background.image = {
   }
 };
 
+// fade the image while another window is in use
+theme.background.image.inactive = {
+  bind: () => {
+
+    window.addEventListener('blur', () => {
+
+      const image = state.get.current().theme.background.image;
+
+      document.documentElement.style.setProperty('--theme-background-image-opacity', Math.round(image.opacity * (image.inactiveOpacity / 100)));
+
+    });
+
+    window.addEventListener('focus', () => { applyCSSVar('theme.background.image.opacity'); });
+
+  }
+};
+
 theme.background.video = {
   render: () => {
 
@@ -506,6 +523,7 @@ theme.init = () => {
   theme.font.ui.load();
   theme.background.area.render();
   theme.background.image.load();
+  theme.background.image.inactive.bind();
   theme.background.video.render();
   applyCSSVar([
     'theme.accent.rgb.r',

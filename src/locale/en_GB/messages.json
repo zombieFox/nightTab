@@ -695,6 +695,14 @@
     "message": "Shows a different image from the list above after this many minutes. 0 turns this off.",
     "description": "Helper text for background image refresh."
   },
+  "menuContentThemeBackgroundImageInactiveOpacity": {
+    "message": "Inactive",
+    "description": "Range background image inactiveOpacity."
+  },
+  "menuContentThemeBackgroundImageInactiveOpacityHelperPara1": {
+    "message": "Image opacity while you are using another window. 100 keeps it the same.",
+    "description": "Helper text for background image inactiveOpacity."
+  },
   "menuContentThemeBackgroundImageVignetteOpacity": {
     "message": "Vignette",
     "description": "Range for image vignette opacity."
