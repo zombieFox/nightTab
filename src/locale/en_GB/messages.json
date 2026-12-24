@@ -1947,6 +1947,94 @@
     "message": "Created by zombieFox. This independent version is maintained by samrth012.",
     "description": "Credit for the original project."
   },
+  "menuContentAppUpdatesHeading": {
+    "message": "What's new in",
+    "description": "Heading before the version number."
+  },
+  "menuContentAppUpdate1": {
+    "message": "Restoring a backup from a file is more reliable.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate2": {
+    "message": "Custom search engines work with any search address.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate3": {
+    "message": "No flash when a new tab opens.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate4": {
+    "message": "13 new Themes, including soft ones that follow light and dark mode.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate5": {
+    "message": "Choose from 19 languages.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate6": {
+    "message": "Background images can change on a timer, or fade while you use another window.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate7": {
+    "message": "The Toolbar can stay hidden until you hover over it.",
+    "description": "Change in this version."
+  },
+  "menuContentAppUpdate8": {
+    "message": "Bookmarks can show their name on hover, and new Bookmarks match your Theme.",
+    "description": "Change in this version."
+  },
+  "menuContentAppContributorsHeading": {
+    "message": "Credits",
+    "description": "Heading for the people who worked on nightTab."
+  },
+  "menuContentAppContributorCreator": {
+    "message": "Created nightTab and wrote most of the code",
+    "description": "What zombieFox did."
+  },
+  "menuContentAppContributorMaintainer": {
+    "message": "Safari version, and maintains this version",
+    "description": "What samrth012 did."
+  },
+  "menuContentAppContributorPerformance": {
+    "message": "Performance improvements and saving fixes",
+    "description": "What sa1ntsinner did."
+  },
+  "menuContentAppContributorLanguage": {
+    "message": "Language selector, Russian translation and fonts",
+    "description": "What Nikitamce did."
+  },
+  "menuContentAppContributorSlovenian": {
+    "message": "Slovenian translation",
+    "description": "What z3n4j did."
+  },
+  "menuContentAppContributorVietnamese": {
+    "message": "Vietnamese translation",
+    "description": "What bonelike04 did."
+  },
+  "menuContentAppContributorSpanish": {
+    "message": "Spanish translation",
+    "description": "What palacios22c did."
+  },
+  "menuContentAppContributorChinese": {
+    "message": "Simplified Chinese translation",
+    "description": "What ystyle did."
+  },
+  "menuContentAppContributorBackground": {
+    "message": "Changing background images and a hover fix",
+    "description": "What daiyam did."
+  },
+  "menuContentAppContributorFade": {
+    "message": "Background fade for inactive windows",
+    "description": "What THEAbhishekjoshi did."
+  },
+  "menuContentAppContributorBookmark": {
+    "message": "Theme settings on new Bookmarks",
+    "description": "What nicode3141 did."
+  },
+  "menuContentAppContributorLunar": {
+    "message": "Lunar theme",
+    "description": "What Pukimaa did."
+  },
   "menuContentAppPara1": {
     "message": "Share your setup with the community.",
     "description": "Paragraph on where to share with the community."
